@@ -200,6 +200,62 @@
     }
     .avatar-clicavel { cursor: zoom-in; transition: transform 0.15s; }
     .avatar-clicavel:hover { transform: scale(1.1); }
+
+    /* ── Anamnese ────────────────────────────────────────── */
+    .anamnese-wrap {
+      background: var(--black-elevated);
+      border: 1px solid var(--black-border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 4px;
+    }
+    .anamnese-wrap textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--white);
+      font-family: var(--font-body, sans-serif);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      resize: vertical;
+      min-height: 110px;
+      outline: none;
+    }
+    .anamnese-wrap textarea::placeholder { color: var(--white-faint); }
+    .anamnese-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px solid var(--black-border);
+      margin-top: 10px;
+    }
+    .anamnese-chip {
+      padding: 4px 10px;
+      border-radius: 20px;
+      border: 1px solid var(--black-border);
+      background: var(--black-card, #111);
+      color: var(--white-muted);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s;
+      user-select: none;
+    }
+    .anamnese-chip:hover {
+      border-color: var(--red);
+      color: var(--white);
+    }
+    .anamnese-chip.inserindo {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+    .anamnese-contador {
+      font-size: 0.7rem;
+      color: var(--white-faint);
+      text-align: right;
+      margin-top: 6px;
+    }
   </style>
 </head>
 <body class="page">
@@ -242,10 +298,48 @@
         <div class="card-title">
           <span class="title-icon"><i class="bi bi-person"></i></span> Dados do Aluno
         </div>
+
+        <!-- NOME -->
         <div class="form-group">
           <label>Nome Completo *</label>
           <input type="text" id="a-nome" placeholder="Ex: Ana Paula Silva">
         </div>
+
+        <!-- ══ ANAMNESE ══════════════════════════════════════ -->
+        <div class="form-group">
+          <label style="display:flex;align-items:center;gap:6px;">
+            <i class="bi bi-clipboard-pulse" style="color:var(--red);"></i>
+            Anamnese
+            <span style="font-size:0.7rem;font-weight:400;color:var(--white-faint);margin-left:4px;">
+              — estado atual do aluno na entrada
+            </span>
+          </label>
+          <div class="anamnese-wrap">
+            <textarea id="a-anamnese"
+              placeholder="Ex: Aluno relata dor lombar leve. Sedentário há 2 anos. Sem restrições médicas formais. Objetivo: hipertrofia. Pressão arterial normal (120/80)."
+              maxlength="1000"></textarea>
+            <div class="anamnese-contador"><span id="anamnese-count">0</span>/1000</div>
+            <!-- Atalhos rápidos -->
+            <div class="anamnese-chips">
+              <span style="font-size:0.7rem;color:var(--white-faint);align-self:center;margin-right:2px;">Atalhos:</span>
+              <div class="anamnese-chip" data-texto="Sem restrições médicas.">Sem restrições</div>
+              <div class="anamnese-chip" data-texto="Hipertensão controlada.">Hipertensão</div>
+              <div class="anamnese-chip" data-texto="Dor lombar relatada.">Dor lombar</div>
+              <div class="anamnese-chip" data-texto="Dor no joelho relatada.">Dor joelho</div>
+              <div class="anamnese-chip" data-texto="Dor no ombro relatada.">Dor ombro</div>
+              <div class="anamnese-chip" data-texto="Sedentário há mais de 6 meses.">Sedentário</div>
+              <div class="anamnese-chip" data-texto="Objetivo: emagrecimento.">Emagrecimento</div>
+              <div class="anamnese-chip" data-texto="Objetivo: hipertrofia.">Hipertrofia</div>
+              <div class="anamnese-chip" data-texto="Objetivo: condicionamento físico.">Condicionamento</div>
+              <div class="anamnese-chip" data-texto="Diabético(a) controlado(a).">Diabetes</div>
+              <div class="anamnese-chip" data-texto="Gestante — liberada pelo médico.">Gestante</div>
+              <div class="anamnese-chip" data-texto="Pós-operatório — restrições específicas.">Pós-op</div>
+            </div>
+          </div>
+        </div>
+        <!-- ══ FIM ANAMNESE ══════════════════════════════════ -->
+
+        <!-- FOTO -->
         <div class="form-group">
           <label>Foto</label>
           <div class="foto-upload-area" id="foto-upload-area" onclick="document.getElementById('a-foto').click()">
@@ -256,6 +350,7 @@
           <input type="file" id="a-foto" accept="image/*" style="display:none">
           <div id="preview-foto"></div>
         </div>
+
         <div class="form-row">
           <div class="form-group">
             <label>Idade</label>
@@ -266,6 +361,7 @@
             <input type="number" id="a-peso" step="0.1" min="1" placeholder="70">
           </div>
         </div>
+
         <div class="form-group">
           <label>Horário do Treino *</label>
           <select id="a-horario">
@@ -284,10 +380,11 @@
             <option value="18:00" selected>18:00</option>
             <option value="19:00">19:00</option>
             <option value="20:00">20:00</option>
-            <option value="20:00">21:00</option>
-            <option value="20:00">22:00</option>
+            <option value="21:00">21:00</option>
+            <option value="22:00">22:00</option>
           </select>
         </div>
+
         <button type="button" class="btn btn-primary btn-lg" id="btn-salvar-aluno">
           Salvar Aluno
         </button>
@@ -513,9 +610,35 @@
     import { Toast, Fmt, renderNavbar, confirmAction } from "./js/app.js";
 
     // ════════════════════════════════════════════════════════════
+    // ANAMNESE — contador de caracteres + atalhos de preenchimento
+    // ════════════════════════════════════════════════════════════
+    const anamneseTA = document.getElementById("a-anamnese");
+    const anamneseCount = document.getElementById("anamnese-count");
+
+    anamneseTA.addEventListener("input", () => {
+      anamneseCount.textContent = anamneseTA.value.length;
+    });
+
+    document.querySelectorAll(".anamnese-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        const texto = chip.dataset.texto;
+        const atual = anamneseTA.value.trim();
+        // Adiciona com separador se já houver conteúdo
+        anamneseTA.value = atual
+          ? atual + (atual.endsWith(".") ? " " : ". ") + texto
+          : texto;
+        anamneseCount.textContent = anamneseTA.value.length;
+        // Feedback visual breve
+        chip.classList.add("inserindo");
+        setTimeout(() => chip.classList.remove("inserindo"), 400);
+        anamneseTA.focus();
+      });
+    });
+
+    // ════════════════════════════════════════════════════════════
     // CROPPER — ajuste de enquadramento da foto
     // ════════════════════════════════════════════════════════════
-    let _cropSrc      = null;  // img element original
+    let _cropSrc      = null;
     let _cropImg      = null;
     let _cropScale    = 1;
     let _cropOffX     = 0;
@@ -523,8 +646,8 @@
     let _cropDragging = false;
     let _cropLastX    = 0;
     let _cropLastY    = 0;
-    let _cropResolve  = null;  // Promise resolve para retornar o blob
-    const SIZE        = 400;   // tamanho do canvas exportado (px)
+    let _cropResolve  = null;
+    const SIZE        = 400;
 
     const cropOverlay  = document.getElementById("cropper-overlay");
     const cropCanvas   = document.getElementById("cropper-canvas");
@@ -555,7 +678,6 @@
       cropZoom.max   = (fit * 4).toFixed(3);
       cropZoom.step  = (fit * 0.01).toFixed(4);
       cropZoom.value = fit;
-      // Centraliza
       _cropOffX = (SIZE - iw * fit) / 2;
       _cropOffY = (SIZE - ih * fit) / 2;
     }
@@ -569,7 +691,6 @@
       cropCanvas.style.top    = "0";
     }
 
-    // Abre o cropper com um arquivo; retorna Promise<blob|null>
     function abrirCropper(file) {
       return new Promise((resolve) => {
         _cropResolve = resolve;
@@ -588,7 +709,6 @@
       });
     }
 
-    // Zoom via slider
     cropZoom.addEventListener("input", () => {
       const novo   = parseFloat(cropZoom.value);
       const cx     = SIZE / 2;
@@ -599,7 +719,6 @@
       _drawCrop();
     });
 
-    // Zoom via scroll do mouse
     cropViewport.addEventListener("wheel", (e) => {
       e.preventDefault();
       const delta  = e.deltaY > 0 ? -0.05 : 0.05;
@@ -614,7 +733,6 @@
       _drawCrop();
     }, { passive: false });
 
-    // Drag — mouse
     cropViewport.addEventListener("mousedown", (e) => {
       _cropDragging = true; _cropLastX = e.clientX; _cropLastY = e.clientY;
     });
@@ -628,7 +746,6 @@
     });
     window.addEventListener("mouseup", () => { _cropDragging = false; });
 
-    // Drag — touch
     cropViewport.addEventListener("touchstart", (e) => {
       if (e.touches.length === 1) {
         _cropDragging = true;
@@ -648,7 +765,6 @@
     }, { passive: false });
     cropViewport.addEventListener("touchend", () => { _cropDragging = false; });
 
-    // Pinch-to-zoom no touch
     let _lastPinchDist = null;
     cropViewport.addEventListener("touchstart", (e) => {
       if (e.touches.length === 2) _lastPinchDist = null;
@@ -675,7 +791,6 @@
       _lastPinchDist = dist;
     }, { passive: false });
 
-    // Confirmar → exporta canvas como blob base64
     document.getElementById("cropper-confirmar").addEventListener("click", () => {
       const dataURL = cropCanvas.toDataURL("image/jpeg", 0.88);
       cropOverlay.classList.add("d-none");
@@ -688,7 +803,7 @@
     });
 
     // ════════════════════════════════════════════════════════════
-    // LIGHTBOX — expandir foto do aluno
+    // LIGHTBOX
     // ════════════════════════════════════════════════════════════
     window.abrirLightbox = (src, nome) => {
       document.getElementById("lightbox-img").src   = src;
@@ -730,17 +845,16 @@
     });
 
     // ── Upload de foto → abre cropper ────────────────────────
-    let _fotoBase64Final = null; // resultado final após crop
+    let _fotoBase64Final = null;
 
     document.getElementById("a-foto").addEventListener("change", async () => {
       const file = document.getElementById("a-foto").files[0];
       if (!file) return;
 
       const result = await abrirCropper(file);
-      // Limpa o input para permitir re-seleção do mesmo arquivo
       document.getElementById("a-foto").value = "";
 
-      if (!result) return; // cancelou
+      if (!result) return;
 
       _fotoBase64Final = result;
       document.getElementById("preview-foto").innerHTML = `
@@ -771,24 +885,27 @@
       btn.disabled = true; btn.textContent = "Salvando…";
 
       try {
-        // Usa a foto já processada pelo cropper (base64) ou faz upload direto se não tiver crop
         const alunoData = {
           nome,
-          idade:   parseInt(document.getElementById("a-idade").value)  || 0,
-          peso:    parseFloat(document.getElementById("a-peso").value) || 0,
-          horario: document.getElementById("a-horario").value,
-          foto:    _fotoBase64Final || "",
+          anamnese: document.getElementById("a-anamnese").value.trim(),
+          idade:    parseInt(document.getElementById("a-idade").value)  || 0,
+          peso:     parseFloat(document.getElementById("a-peso").value) || 0,
+          horario:  document.getElementById("a-horario").value,
+          foto:     _fotoBase64Final || "",
         };
-        // Se tiver foto base64 do cropper, salva direto (sem upload de arquivo)
         await DB.saveAluno(alunoData, null);
 
-        document.getElementById("a-nome").value    = "";
-        document.getElementById("a-foto").value    = "";
-        document.getElementById("a-idade").value   = "";
-        document.getElementById("a-peso").value    = "";
-        document.getElementById("a-horario").value = "18:00";
+        // Reset form
+        document.getElementById("a-nome").value      = "";
+        document.getElementById("a-anamnese").value  = "";
+        document.getElementById("a-foto").value      = "";
+        document.getElementById("a-idade").value     = "";
+        document.getElementById("a-peso").value      = "";
+        document.getElementById("a-horario").value   = "18:00";
         document.getElementById("preview-foto").innerHTML = "";
+        document.getElementById("anamnese-count").textContent = "0";
         _fotoBase64Final = null;
+
         Toast.success("Aluno cadastrado!");
         setTimeout(() => tabBtns[2].click(), 800);
       } catch(e) {
@@ -801,11 +918,11 @@
     // ════════════════════════════════════════════════════════════
     // TAB 1 — MONTAR TREINO
     // ════════════════════════════════════════════════════════════
-    let diasSelecionados = [];   // ["Segunda","Quarta"]
-    let catSelecionada   = null; // "Superior" | "Inferior" | "Cardio"
+    let diasSelecionados = [];
+    let catSelecionada   = null;
     let exercicios       = [];
     let editIndex        = null;
-    let alunoAtual       = null; // objeto aluno
+    let alunoAtual       = null;
 
     async function inicializarAbaMontar() {
       await popularSelectAluno();
@@ -823,7 +940,6 @@
       });
     }
 
-    // Quando muda o aluno → mostra treinos existentes
     document.getElementById("t-aluno").addEventListener("change", async () => {
       const alunoId = document.getElementById("t-aluno").value;
       if (!alunoId) {
@@ -838,7 +954,6 @@
       esconderFormNovo();
     });
 
-    // Renderiza os treinos já cadastrados do aluno
     async function renderTreinosExistentes(alunoId) {
       const wrap   = document.getElementById("treinos-existentes-wrap");
       const lista  = document.getElementById("treinos-existentes-lista");
@@ -849,7 +964,6 @@
         return;
       }
 
-      // Ordena por dia
       const ordemDias = ["Segunda","Terca","Quarta","Quinta","Sexta","Sabado","Domingo"];
       treinos.sort((a, b) => ordemDias.indexOf(a.dia) - ordemDias.indexOf(b.dia));
 
@@ -879,7 +993,6 @@
       wrap.style.display = "block";
     }
 
-    // ── Chips de dia ──────────────────────────────────────────
     document.querySelectorAll(".dia-chip").forEach(chip => {
       chip.addEventListener("click", () => {
         const dia = chip.dataset.dia;
@@ -893,7 +1006,6 @@
       });
     });
 
-    // ── Botões de categoria ───────────────────────────────────
     document.querySelectorAll(".cat-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         catSelecionada = btn.dataset.cat;
@@ -902,7 +1014,6 @@
       });
     });
 
-    // ── Abre form de novo treino ──────────────────────────────
     document.getElementById("btn-novo-treino").addEventListener("click", () => {
       mostrarFormNovo();
     });
@@ -912,15 +1023,11 @@
     });
 
     function mostrarFormNovo(treino = null) {
-      // Limpa/preenche form
       if (treino) {
-        // Modo edição
         document.getElementById("t-nome").value = treino.nome;
         diasSelecionados = [treino.dia];
         catSelecionada   = treino.categoria;
         exercicios       = treino.exercicios ? treino.exercicios.map(e => ({...e})) : [];
-
-        // Marca chips
         document.querySelectorAll(".dia-chip").forEach(c => {
           c.classList.toggle("active", c.dataset.dia === treino.dia);
         });
@@ -928,7 +1035,6 @@
           b.classList.toggle("active", b.dataset.cat === treino.categoria);
         });
       } else {
-        // Modo criação — limpa tudo
         document.getElementById("t-nome").value = "";
         diasSelecionados = [];
         catSelecionada   = null;
@@ -948,7 +1054,6 @@
       _treinoEditandoId = null;
     }
 
-    // ── Editar treino existente ───────────────────────────────
     let _treinoEditandoId = null;
 
     window.editarTreino = async (treinoId) => {
@@ -959,7 +1064,6 @@
       mostrarFormNovo(t);
     };
 
-    // ── Remover treino ────────────────────────────────────────
     window.removerTreino = (treinoId, nome) => {
       confirmAction(`Remover o treino <strong>${nome}</strong>?`, async () => {
         await DB.deleteTreino(treinoId);
@@ -968,7 +1072,6 @@
       });
     };
 
-    // ── Salvar treino ─────────────────────────────────────────
     document.getElementById("btn-salvar-treino").addEventListener("click", async () => {
       const alunoId = document.getElementById("t-aluno").value;
       const nome    = document.getElementById("t-nome").value.trim();
@@ -984,19 +1087,16 @@
 
       try {
         if (_treinoEditandoId) {
-          // ── Modo edição: atualiza somente este treino ────────
           await DB.saveTreino({
             id: _treinoEditandoId,
             alunoId,
-            dia:       diasSelecionados[0], // em edição usa o 1º dia selecionado
+            dia:       diasSelecionados[0],
             categoria: catSelecionada,
             nome,
             exercicios: exercicios.map(e => ({...e})),
           });
           Toast.success("Treino atualizado!");
         } else {
-          // ── Modo criação: cria um treino para cada dia selecionado,
-          //    mas verifica duplicata (mesmo dia + categoria) antes de salvar
           let erros = 0;
           for (const dia of diasSelecionados) {
             const existente = await DB.getTreinoByDiaCategoria(alunoId, dia, catSelecionada);
@@ -1006,8 +1106,7 @@
               continue;
             }
             await DB.saveTreino({
-              alunoId,
-              dia,
+              alunoId, dia,
               categoria: catSelecionada,
               nome,
               exercicios: exercicios.map(e => ({...e})),
@@ -1128,6 +1227,7 @@
               <div>
                 <div class="item-name">${a.nome}</div>
                 <div class="item-meta">${a.horario||'—'} · ${Fmt.idade(a.idade)} · ${Fmt.peso(a.peso)}</div>
+                ${a.anamnese ? `<div class="item-meta" style="margin-top:3px;font-style:italic;max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${a.anamnese.replace(/"/g,'&quot;')}"><i class="bi bi-clipboard-pulse" style="color:var(--red);font-size:0.7rem;margin-right:3px;"></i>${a.anamnese}</div>` : ''}
               </div>
             </div>
             <div class="item-actions">
