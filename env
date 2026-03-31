@@ -1,0 +1,12 @@
+# ============================================================
+# FIREBASE — Configurações do projeto
+# Preencha com os valores do seu Firebase Console
+# Firebase Console > Configurações do Projeto > Seus apps > SDK
+# ============================================================
+
+FIREBASE_API_KEY=AIzaSyC6br4odYs7CPm2QcQeyOcr0mUgkWwUmHA
+FIREBASE_AUTH_DOMAIN=planilha-de-treino-d80d5.firebaseapp.com
+FIREBASE_PROJECT_ID=planilha-de-treino-d80d5
+FIREBASE_STORAGE_BUCKET=planilha-de-treino-d80d5.firebasestorage.app
+FIREBASE_MESSAGING_SENDER_ID=198182242221
+FIREBASE_APP_ID=1:198182242221:web:6dd31a5860d812e5090324

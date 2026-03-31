@@ -1,0 +1,34 @@
+// ============================================================
+// firestore.rules — Regras de segurança do Firestore
+// Cole no Firebase Console > Firestore > Rules
+// ============================================================
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Usuários autenticados podem ler/escrever alunos
+    match /alunos/{alunoId} {
+      allow read, write: if request.auth != null;
+    }
+
+    // Usuários autenticados podem ler/escrever treinos
+    match /treinos/{treinoId} {
+      allow read, write: if request.auth != null;
+    }
+
+    // Usuários autenticados podem ler/escrever execuções
+    match /execucoes/{execId} {
+      allow read, write: if request.auth != null;
+    }
+
+    // Perfis de usuários: qualquer autenticado pode ler,
+    // apenas o próprio usuário ou admin pode escrever
+    match /usuarios/{uid} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null
+        && (request.auth.uid == uid
+            || get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.role == "admin");
+    }
+  }
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C.T. Spartan — Login</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="login-page">
+
+  <div class="login-box">
+    <div class="login-logo">
+      <img src="img/spartan.png" alt="Logo CT Spartan" class="logo-img">
+      <h1>C.T. Spartan</h1>
+      <p>Sistema de Gerenciamento de Treinos</p>
+    </div>
+
+    <div class="login-error" id="login-error"></div>
+
+    <div class="form-group">
+      <label for="email">E-mail</label>
+      <input type="email" id="email" placeholder="seu@email.com"
+             autocomplete="email" autocapitalize="none">
+    </div>
+
+    <div class="form-group">
+      <label for="password">Senha</label>
+      <input type="password" id="password" placeholder="••••••••"
+             autocomplete="current-password">
+    </div>
+
+    <button class="btn btn-primary btn-lg" id="btn-login">Entrar</button>
+  </div>
+
+  <script type="module">
+    import { Auth, initAuth } from "./js/auth.js";
+
+    // Se já está logado, vai direto pro dashboard
+    const session = await initAuth();
+    if (session) window.location.href = "dashboard.html";
+
+    const errEl  = document.getElementById("login-error");
+    const emailEl = document.getElementById("email");
+    const passEl  = document.getElementById("password");
+    const btnEl   = document.getElementById("btn-login");
+
+    async function doLogin() {
+      const email    = emailEl.value.trim();
+      const password = passEl.value;
+
+      if (!email || !password) {
+        errEl.textContent = "Preencha e-mail e senha.";
+        errEl.classList.add("show");
+        return;
+      }
+
+      btnEl.disabled    = true;
+      btnEl.textContent = "Entrando…";
+      errEl.classList.remove("show");
+
+      const session = await Auth.login(email, password);
+
+      if (session) {
+        window.location.href = "dashboard.html";
+      } else {
+        errEl.textContent = "E-mail ou senha inválidos.";
+        errEl.classList.add("show");
+        passEl.value      = "";
+        passEl.focus();
+        btnEl.disabled    = false;
+        btnEl.textContent = "Entrar";
+      }
+    }
+
+    btnEl.addEventListener("click", doLogin);
+    passEl.addEventListener("keydown", e => { if (e.key === "Enter") doLogin(); });
+    emailEl.addEventListener("keydown", e => { if (e.key === "Enter") passEl.focus(); });
+  </script>
+</body>
+</html>

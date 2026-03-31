@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C.T. Spartan — Cadastro</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* ── Dias da semana ───────────────────────────────────── */
+    .dias-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .dia-chip {
+      padding: 7px 14px;
+      border-radius: 40px;
+      border: 1.5px solid var(--black-border);
+      background: var(--black-elevated);
+      color: var(--white-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+      user-select: none;
+    }
+    .dia-chip.active {
+      border-color: var(--red);
+      background: var(--red);
+      color: #fff;
+    }
+    /* ── Categorias ──────────────────────────────────────── */
+    .cat-grid {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .cat-btn {
+      flex: 1;
+      padding: 10px 6px;
+      border-radius: 10px;
+      border: 1.5px solid var(--black-border);
+      background: var(--black-elevated);
+      color: var(--white-muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.18s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .cat-btn i { font-size: 1.3rem; }
+    .cat-btn.active {
+      border-color: var(--red);
+      color: #fff;
+      background: rgba(220,38,38,0.18);
+    }
+    /* ── Painel de treinos existentes ─────────────────────── */
+    .treinos-existentes {
+      margin-bottom: 20px;
+    }
+    .treino-existente-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--black-elevated);
+      border: 1px solid var(--black-border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+    }
+    .treino-existente-info { display: flex; flex-direction: column; gap: 2px; }
+    .treino-existente-nome { font-size: 0.9rem; font-weight: 600; color: var(--white); }
+    .treino-existente-meta { font-size: 0.75rem; color: var(--white-muted); }
+    .treino-existente-actions { display: flex; gap: 6px; }
+    .badge-dia {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: var(--red);
+      color: #fff;
+      margin-right: 4px;
+    }
+    .badge-cat {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      margin-right: 4px;
+    }
+    .badge-cat.Superior { background: #2563eb22; color: #60a5fa; border: 1px solid #2563eb44; }
+    .badge-cat.Inferior { background: #16a34a22; color: #4ade80; border: 1px solid #16a34a44; }
+    /* ── Form novo treino ────────────────────────────────── */
+    .form-treino-novo {
+      background: var(--black-card);
+      border: 1px solid var(--black-border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-top: 16px;
+    }
+
+    /* ── Upload de foto ──────────────────────────────────── */
+    .foto-upload-area {
+      border: 2px dashed var(--black-border);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s;
+      background: var(--black-elevated);
+    }
+    .foto-upload-area:hover { border-color: var(--red); }
+    .foto-upload-area i { font-size: 2rem; color: var(--white-faint); display: block; margin-bottom: 6px; }
+    .foto-upload-area p  { font-size: 0.82rem; color: var(--white-muted); margin: 0; }
+
+    /* ── Cropper overlay ─────────────────────────────────── */
+    .cropper-overlay {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(0,0,0,0.93);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 16px; padding: 20px;
+    }
+    .cropper-overlay.d-none { display: none; }
+    .cropper-title { color: var(--white); font-size: 1rem; font-weight: 700; align-self: flex-start; }
+    .cropper-viewport {
+      width: min(320px, 88vw); height: min(320px, 88vw);
+      border-radius: 50%; overflow: hidden;
+      border: 3px solid var(--red);
+      position: relative; background: #111;
+      cursor: grab; user-select: none; touch-action: none;
+    }
+    .cropper-viewport:active { cursor: grabbing; }
+    .cropper-viewport canvas { position: absolute; transform-origin: top left; }
+    .cropper-controls { display: flex; align-items: center; gap: 12px; width: min(320px, 88vw); }
+    .cropper-controls i { color: var(--white-muted); font-size: 0.9rem; flex-shrink: 0; }
+    .cropper-slider { flex: 1; accent-color: var(--red); cursor: pointer; }
+    .cropper-actions { display: flex; gap: 10px; width: min(320px, 88vw); }
+    .cropper-actions button { flex: 1; }
+
+    /* ── Preview da foto recortada ───────────────────────── */
+    .foto-preview-wrap {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--black-elevated);
+      border: 1px solid var(--black-border);
+      border-radius: 12px; padding: 12px 14px; margin-top: 8px;
+    }
+    .foto-preview-thumb {
+      width: 60px; height: 60px; border-radius: 50%;
+      object-fit: cover; border: 2px solid var(--red);
+      cursor: zoom-in; flex-shrink: 0; transition: transform 0.15s;
+    }
+    .foto-preview-thumb:hover { transform: scale(1.06); }
+    .foto-preview-info { flex: 1; }
+    .foto-preview-info span   { font-size: 0.78rem; color: var(--white-muted); display: block; }
+    .foto-preview-info strong { font-size: 0.88rem; color: var(--white); }
+
+    /* ── Lightbox ────────────────────────────────────────── */
+    .lightbox-overlay {
+      position: fixed; inset: 0; z-index: 2000;
+      background: rgba(0,0,0,0.96);
+      display: flex; align-items: center; justify-content: center;
+      cursor: zoom-out; animation: fadeIn 0.2s ease;
+    }
+    .lightbox-overlay.d-none { display: none; }
+    .lightbox-overlay img {
+      max-width: 88vw; max-height: 88vh;
+      border-radius: 16px;
+      border: 2px solid rgba(255,255,255,0.12);
+      box-shadow: 0 0 80px rgba(0,0,0,0.8);
+      object-fit: contain; animation: zoomIn 0.22s ease;
+    }
+    .lightbox-nome {
+      position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+      background: rgba(0,0,0,0.72); color: #fff;
+      font-size: 0.9rem; font-weight: 600;
+      padding: 7px 20px; border-radius: 40px;
+      backdrop-filter: blur(8px); white-space: nowrap;
+    }
+    .lightbox-close {
+      position: absolute; top: 16px; right: 16px;
+      background: rgba(255,255,255,0.1); border: none; color: #fff;
+      font-size: 1.4rem; cursor: pointer;
+      width: 40px; height: 40px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.15s;
+    }
+    .lightbox-close:hover { background: var(--red); }
+    @keyframes zoomIn {
+      from { transform: scale(0.86); opacity: 0; }
+      to   { transform: scale(1);    opacity: 1; }
+    }
+    .avatar-clicavel { cursor: zoom-in; transition: transform 0.15s; }
+    .avatar-clicavel:hover { transform: scale(1.1); }
+  </style>
+</head>
+<body class="page">
+
+  <div id="navbar-root"></div>
+
+  <div class="page-header">
+    <div>
+      <button class="back-btn" onclick="history.back()">
+        <i class="bi bi-arrow-left"></i> Voltar
+      </button>
+      <h2>Cadastro</h2>
+      <p>Gerencie alunos e treinos</p>
+    </div>
+  </div>
+
+  <div class="main-content">
+
+    <!-- Tabs -->
+    <div class="tabs" id="main-tabs">
+      <button class="tab-btn active" data-tab="0">
+        <i class="bi bi-person"></i> Novo Aluno
+      </button>
+      <button class="tab-btn" data-tab="1">
+        <i class="bi bi-clipboard-data"></i> Montar Treino
+      </button>
+      <button class="tab-btn" data-tab="2">
+        <i class="bi bi-people"></i> Lista de Alunos
+      </button>
+      <button class="tab-btn admin-only d-none" data-tab="3">
+        <i class="bi bi-key"></i> Usuários
+      </button>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         TAB 0 — CADASTRO DE ALUNO
+    ═══════════════════════════════════════════════════════ -->
+    <div class="tab-panel active" id="tab-0">
+      <div class="card">
+        <div class="card-title">
+          <span class="title-icon"><i class="bi bi-person"></i></span> Dados do Aluno
+        </div>
+        <div class="form-group">
+          <label>Nome Completo *</label>
+          <input type="text" id="a-nome" placeholder="Ex: Ana Paula Silva">
+        </div>
+        <div class="form-group">
+          <label>Foto</label>
+          <div class="foto-upload-area" id="foto-upload-area" onclick="document.getElementById('a-foto').click()">
+            <i class="bi bi-camera"></i>
+            <p>Clique para selecionar uma foto</p>
+            <p style="font-size:0.74rem;color:var(--white-faint);margin-top:4px;">JPG, PNG ou WEBP</p>
+          </div>
+          <input type="file" id="a-foto" accept="image/*" style="display:none">
+          <div id="preview-foto"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Idade</label>
+            <input type="number" id="a-idade" min="1" max="120" placeholder="25">
+          </div>
+          <div class="form-group">
+            <label>Peso (kg)</label>
+            <input type="number" id="a-peso" step="0.1" min="1" placeholder="70">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Horário do Treino *</label>
+          <select id="a-horario">
+            <option value="06:00">06:00</option>
+            <option value="07:00">07:00</option>
+            <option value="08:00">08:00</option>
+            <option value="09:00">09:00</option>
+            <option value="10:00">10:00</option>
+            <option value="11:00">11:00</option>
+            <option value="12:00">12:00</option>
+            <option value="13:00">13:00</option>
+            <option value="14:00">14:00</option>
+            <option value="15:00">15:00</option>
+            <option value="16:00">16:00</option>
+            <option value="17:00">17:00</option>
+            <option value="18:00" selected>18:00</option>
+            <option value="19:00">19:00</option>
+            <option value="20:00">20:00</option>
+            <option value="20:00">21:00</option>
+            <option value="20:00">22:00</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-primary btn-lg" id="btn-salvar-aluno">
+          Salvar Aluno
+        </button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         TAB 1 — MONTAR TREINO
+    ═══════════════════════════════════════════════════════ -->
+    <div class="tab-panel" id="tab-1">
+      <div class="card">
+        <div class="card-title">
+          <span class="title-icon"><i class="bi bi-clipboard"></i></span> Montar Treino
+        </div>
+
+        <!-- 1. Seleciona aluno -->
+        <div class="form-group">
+          <label>Selecionar Aluno *</label>
+          <select id="t-aluno">
+            <option value="">— Selecione um aluno —</option>
+          </select>
+        </div>
+
+        <!-- Treinos já cadastrados do aluno -->
+        <div id="treinos-existentes-wrap" style="display:none;">
+          <div class="section-label" style="margin-bottom:10px;">
+            <i class="bi bi-journal-check"></i> Treinos Cadastrados
+          </div>
+          <div id="treinos-existentes-lista" class="treinos-existentes"></div>
+        </div>
+
+        <!-- Formulário para novo treino -->
+        <div id="form-novo-treino" class="form-treino-novo" style="display:none;">
+
+          <div class="section-label" style="margin-bottom:14px;">
+            <i class="bi bi-plus-circle"></i> Novo Treino
+          </div>
+
+          <!-- 2. Dias da semana (múltipla seleção) -->
+          <div class="form-group">
+            <label>Dias da Semana *</label>
+            <div class="dias-grid" id="dias-grid">
+              <div class="dia-chip" data-dia="Segunda">Seg</div>
+              <div class="dia-chip" data-dia="Terca">Ter</div>
+              <div class="dia-chip" data-dia="Quarta">Qua</div>
+              <div class="dia-chip" data-dia="Quinta">Qui</div>
+              <div class="dia-chip" data-dia="Sexta">Sex</div>
+              <div class="dia-chip" data-dia="Sabado">Sáb</div>
+              <div class="dia-chip" data-dia="Domingo">Dom</div>
+            </div>
+          </div>
+
+          <!-- 3. Categoria -->
+          <div class="form-group">
+            <label>Categoria *</label>
+            <div class="cat-grid" id="cat-grid">
+              <button class="cat-btn" data-cat="Superior">
+                <i class="bi bi-arrow-up-circle"></i>Superior
+              </button>
+              <button class="cat-btn" data-cat="Inferior">
+                <i class="bi bi-arrow-down-circle"></i>Inferior
+              </button>
+              <button class="cat-btn" data-cat="Cardio">
+                <i class="bi bi-heart-pulse"></i>Cardio
+              </button>
+            </div>
+          </div>
+
+          <!-- 4. Nome do treino -->
+          <div class="form-group">
+            <label>Nome do Treino *</label>
+            <input type="text" id="t-nome" placeholder="Ex: Treino A — Peito e Tríceps">
+          </div>
+
+          <!-- 5. Exercícios -->
+          <div class="section-label" style="margin:16px 0 10px;">Exercícios</div>
+          <div id="exercicio-list-editor" style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;"></div>
+
+          <button class="btn btn-secondary w-full" id="btn-add-ex" style="margin-bottom:16px;">
+            + Adicionar Exercício
+          </button>
+
+          <div style="display:flex;gap:10px;">
+            <button class="btn btn-ghost" id="btn-cancelar-treino" style="flex:1;">
+              Cancelar
+            </button>
+            <button class="btn btn-primary" id="btn-salvar-treino" style="flex:2;">
+              <i class="bi bi-floppy"></i> Salvar Treino
+            </button>
+          </div>
+        </div>
+
+        <!-- Botão para abrir o form de novo treino -->
+        <div id="btn-novo-treino-wrap" style="display:none; margin-top:16px;">
+          <button class="btn btn-outline w-full" id="btn-novo-treino">
+            <i class="bi bi-plus-lg"></i> Adicionar Novo Treino
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         TAB 2 — LISTA DE ALUNOS
+    ═══════════════════════════════════════════════════════ -->
+    <div class="tab-panel" id="tab-2">
+      <div class="card">
+        <div class="card-title">
+          <span class="title-icon"><i class="bi bi-people"></i></span> Todos os Alunos
+        </div>
+        <div class="search-bar" style="margin-bottom:16px;">
+          <span class="search-icon"><i class="bi bi-search"></i></span>
+          <input type="text" id="lista-search" placeholder="Buscar aluno...">
+        </div>
+        <div id="lista-alunos" class="admin-list"></div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         TAB 3 — USUÁRIOS (admin)
+    ═══════════════════════════════════════════════════════ -->
+    <div class="tab-panel" id="tab-3">
+      <div class="card">
+        <div class="card-title">
+          <span class="title-icon"><i class="bi bi-key"></i></span> Usuários do Sistema
+        </div>
+        <p style="font-size:0.82rem;color:var(--white-muted);margin-bottom:16px;">
+          Para adicionar usuários, acesse o <strong>Firebase Console → Authentication</strong>,
+          crie o e-mail/senha e copie o UID gerado abaixo.
+        </p>
+        <div id="lista-usuarios" class="admin-list"></div>
+      </div>
+      <div class="card" style="margin-top:16px;">
+        <div class="card-title">
+          <span class="title-icon"><i class="bi bi-plus-circle"></i></span> Registrar Perfil de Usuário
+        </div>
+        <div class="form-group">
+          <label>UID do Firebase Auth</label>
+          <input type="text" id="u-uid" placeholder="Cole o UID aqui">
+        </div>
+        <div class="form-group">
+          <label>Nome Completo</label>
+          <input type="text" id="u-nome" placeholder="Ex: Felipe Rocha">
+        </div>
+        <div class="form-group">
+          <label>Perfil</label>
+          <select id="u-role">
+            <option value="auxiliar">Auxiliar</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" id="btn-add-usuario">Salvar Perfil</button>
+      </div>
+    </div>
+
+  </div><!-- /main-content -->
+
+  <!-- MODAL Exercício -->
+  <div id="modal-exercicio" class="modal-overlay d-none">
+    <div class="modal">
+      <div class="modal-header">
+        <h3><i class="bi bi-pencil"></i> Exercício</h3>
+        <button class="modal-close" id="modal-ex-close"><i class="bi bi-x"></i></button>
+      </div>
+      <div class="form-group">
+        <label>Nome</label>
+        <input type="text" id="m-ex-nome" placeholder="Ex: Supino Reto">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Séries</label>
+          <input type="number" id="m-ex-series" value="3" min="1">
+        </div>
+        <div class="form-group">
+          <label>Reps</label>
+          <input type="number" id="m-ex-reps" value="12" min="1">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Carga (kg)</label>
+        <input type="number" id="m-ex-carga" value="0" min="0" step="2.5">
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="modal-ex-cancel">Cancelar</button>
+        <button class="btn btn-primary" id="modal-ex-save">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ CROPPER MODAL ══════════════════════════════════════ -->
+  <div id="cropper-overlay" class="cropper-overlay d-none">
+    <div class="cropper-title"><i class="bi bi-crop"></i> Ajustar enquadramento</div>
+    <div class="cropper-viewport" id="cropper-viewport">
+      <canvas id="cropper-canvas"></canvas>
+    </div>
+    <div class="cropper-controls">
+      <i class="bi bi-zoom-out"></i>
+      <input type="range" class="cropper-slider" id="cropper-zoom"
+             min="0.1" max="3" step="0.01" value="1">
+      <i class="bi bi-zoom-in"></i>
+    </div>
+    <div style="font-size:0.75rem;color:var(--white-muted);">Arraste para reposicionar · Deslize para zoom</div>
+    <div class="cropper-actions">
+      <button class="btn btn-ghost" id="cropper-cancelar">Cancelar</button>
+      <button class="btn btn-primary" id="cropper-confirmar">
+        <i class="bi bi-check-lg"></i> Confirmar
+      </button>
+    </div>
+  </div>
+
+  <!-- ══ LIGHTBOX ════════════════════════════════════════════ -->
+  <div id="lightbox-overlay" class="lightbox-overlay d-none" onclick="fecharLightbox()">
+    <button class="lightbox-close" onclick="fecharLightbox()">
+      <i class="bi bi-x"></i>
+    </button>
+    <img id="lightbox-img" src="" alt="">
+    <div class="lightbox-nome" id="lightbox-nome"></div>
+  </div>
+
+  <script type="module">
+    import { Auth, initAuth, saveUserProfile, getUsers, removeUserProfile } from "./js/auth.js";
+    import { DB }                                    from "./js/data.js";
+    import { Toast, Fmt, renderNavbar, confirmAction } from "./js/app.js";
+
+    // ════════════════════════════════════════════════════════════
+    // CROPPER — ajuste de enquadramento da foto
+    // ════════════════════════════════════════════════════════════
+    let _cropSrc      = null;  // img element original
+    let _cropImg      = null;
+    let _cropScale    = 1;
+    let _cropOffX     = 0;
+    let _cropOffY     = 0;
+    let _cropDragging = false;
+    let _cropLastX    = 0;
+    let _cropLastY    = 0;
+    let _cropResolve  = null;  // Promise resolve para retornar o blob
+    const SIZE        = 400;   // tamanho do canvas exportado (px)
+
+    const cropOverlay  = document.getElementById("cropper-overlay");
+    const cropCanvas   = document.getElementById("cropper-canvas");
+    const cropViewport = document.getElementById("cropper-viewport");
+    const cropZoom     = document.getElementById("cropper-zoom");
+    const ctx          = cropCanvas.getContext("2d");
+
+    cropCanvas.width  = SIZE;
+    cropCanvas.height = SIZE;
+
+    function _drawCrop() {
+      if (!_cropImg) return;
+      ctx.clearRect(0, 0, SIZE, SIZE);
+      ctx.save();
+      ctx.translate(_cropOffX, _cropOffY);
+      ctx.scale(_cropScale, _cropScale);
+      ctx.drawImage(_cropImg, 0, 0);
+      ctx.restore();
+    }
+
+    function _fitInitial() {
+      const vw  = cropViewport.clientWidth;
+      const ih  = _cropImg.naturalHeight;
+      const iw  = _cropImg.naturalWidth;
+      const fit = Math.max(vw / iw, vw / ih);
+      _cropScale = fit;
+      cropZoom.min   = (fit * 0.5).toFixed(3);
+      cropZoom.max   = (fit * 4).toFixed(3);
+      cropZoom.step  = (fit * 0.01).toFixed(4);
+      cropZoom.value = fit;
+      // Centraliza
+      _cropOffX = (SIZE - iw * fit) / 2;
+      _cropOffY = (SIZE - ih * fit) / 2;
+    }
+
+    function _scaleCropCanvas() {
+      const vw = cropViewport.clientWidth;
+      const ratio = vw / SIZE;
+      cropCanvas.style.width  = SIZE * ratio + "px";
+      cropCanvas.style.height = SIZE * ratio + "px";
+      cropCanvas.style.left   = "0";
+      cropCanvas.style.top    = "0";
+    }
+
+    // Abre o cropper com um arquivo; retorna Promise<blob|null>
+    function abrirCropper(file) {
+      return new Promise((resolve) => {
+        _cropResolve = resolve;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          _cropImg = new Image();
+          _cropImg.onload = () => {
+            cropOverlay.classList.remove("d-none");
+            _scaleCropCanvas();
+            _fitInitial();
+            _drawCrop();
+          };
+          _cropImg.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Zoom via slider
+    cropZoom.addEventListener("input", () => {
+      const novo   = parseFloat(cropZoom.value);
+      const cx     = SIZE / 2;
+      const cy     = SIZE / 2;
+      _cropOffX    = cx - (cx - _cropOffX) * (novo / _cropScale);
+      _cropOffY    = cy - (cy - _cropOffY) * (novo / _cropScale);
+      _cropScale   = novo;
+      _drawCrop();
+    });
+
+    // Zoom via scroll do mouse
+    cropViewport.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const delta  = e.deltaY > 0 ? -0.05 : 0.05;
+      const novo   = Math.min(Math.max(parseFloat(cropZoom.min), _cropScale + delta * _cropScale), parseFloat(cropZoom.max));
+      const ratio  = cropViewport.clientWidth / SIZE;
+      const mx     = e.offsetX / ratio;
+      const my     = e.offsetY / ratio;
+      _cropOffX    = mx - (mx - _cropOffX) * (novo / _cropScale);
+      _cropOffY    = my - (my - _cropOffY) * (novo / _cropScale);
+      _cropScale   = novo;
+      cropZoom.value = novo;
+      _drawCrop();
+    }, { passive: false });
+
+    // Drag — mouse
+    cropViewport.addEventListener("mousedown", (e) => {
+      _cropDragging = true; _cropLastX = e.clientX; _cropLastY = e.clientY;
+    });
+    window.addEventListener("mousemove", (e) => {
+      if (!_cropDragging) return;
+      const ratio = cropViewport.clientWidth / SIZE;
+      _cropOffX += (e.clientX - _cropLastX) / ratio;
+      _cropOffY += (e.clientY - _cropLastY) / ratio;
+      _cropLastX = e.clientX; _cropLastY = e.clientY;
+      _drawCrop();
+    });
+    window.addEventListener("mouseup", () => { _cropDragging = false; });
+
+    // Drag — touch
+    cropViewport.addEventListener("touchstart", (e) => {
+      if (e.touches.length === 1) {
+        _cropDragging = true;
+        _cropLastX = e.touches[0].clientX;
+        _cropLastY = e.touches[0].clientY;
+      }
+    }, { passive: true });
+    cropViewport.addEventListener("touchmove", (e) => {
+      if (!_cropDragging || e.touches.length !== 1) return;
+      e.preventDefault();
+      const ratio = cropViewport.clientWidth / SIZE;
+      _cropOffX += (e.touches[0].clientX - _cropLastX) / ratio;
+      _cropOffY += (e.touches[0].clientY - _cropLastY) / ratio;
+      _cropLastX = e.touches[0].clientX;
+      _cropLastY = e.touches[0].clientY;
+      _drawCrop();
+    }, { passive: false });
+    cropViewport.addEventListener("touchend", () => { _cropDragging = false; });
+
+    // Pinch-to-zoom no touch
+    let _lastPinchDist = null;
+    cropViewport.addEventListener("touchstart", (e) => {
+      if (e.touches.length === 2) _lastPinchDist = null;
+    }, { passive: true });
+    cropViewport.addEventListener("touchmove", (e) => {
+      if (e.touches.length !== 2) return;
+      e.preventDefault();
+      const dx   = e.touches[0].clientX - e.touches[1].clientX;
+      const dy   = e.touches[0].clientY - e.touches[1].clientY;
+      const dist = Math.hypot(dx, dy);
+      if (_lastPinchDist) {
+        const delta = dist / _lastPinchDist;
+        const novo  = Math.min(Math.max(parseFloat(cropZoom.min), _cropScale * delta), parseFloat(cropZoom.max));
+        const cx    = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+        const cy    = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+        const ratio = cropViewport.clientWidth / SIZE;
+        const mx    = cx / ratio; const my = cy / ratio;
+        _cropOffX   = mx - (mx - _cropOffX) * (novo / _cropScale);
+        _cropOffY   = my - (my - _cropOffY) * (novo / _cropScale);
+        _cropScale  = novo;
+        cropZoom.value = novo;
+        _drawCrop();
+      }
+      _lastPinchDist = dist;
+    }, { passive: false });
+
+    // Confirmar → exporta canvas como blob base64
+    document.getElementById("cropper-confirmar").addEventListener("click", () => {
+      const dataURL = cropCanvas.toDataURL("image/jpeg", 0.88);
+      cropOverlay.classList.add("d-none");
+      if (_cropResolve) { _cropResolve(dataURL); _cropResolve = null; }
+    });
+
+    document.getElementById("cropper-cancelar").addEventListener("click", () => {
+      cropOverlay.classList.add("d-none");
+      if (_cropResolve) { _cropResolve(null); _cropResolve = null; }
+    });
+
+    // ════════════════════════════════════════════════════════════
+    // LIGHTBOX — expandir foto do aluno
+    // ════════════════════════════════════════════════════════════
+    window.abrirLightbox = (src, nome) => {
+      document.getElementById("lightbox-img").src   = src;
+      document.getElementById("lightbox-nome").textContent = nome;
+      document.getElementById("lightbox-overlay").classList.remove("d-none");
+      document.body.style.overflow = "hidden";
+    };
+    window.fecharLightbox = () => {
+      document.getElementById("lightbox-overlay").classList.add("d-none");
+      document.body.style.overflow = "";
+    };
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") fecharLightbox();
+    });
+
+    // ── Proteção de rota ──────────────────────────────────────
+    const session = await initAuth();
+    if (!session) { window.location.href = "index.html"; }
+    renderNavbar(document.getElementById("navbar-root"));
+
+    if (session.role === "admin") {
+      document.querySelectorAll(".admin-only").forEach(el => el.classList.remove("d-none"));
+    }
+
+    // ── Tabs ──────────────────────────────────────────────────
+    const tabBtns   = document.querySelectorAll(".tab-btn");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach(b => b.classList.remove("active"));
+        tabPanels.forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        const idx = btn.dataset.tab;
+        document.getElementById(`tab-${idx}`).classList.add("active");
+        if (idx === "1") inicializarAbaMontar();
+        if (idx === "2") renderListaAlunos();
+        if (idx === "3") renderListaUsuarios();
+      });
+    });
+
+    // ── Upload de foto → abre cropper ────────────────────────
+    let _fotoBase64Final = null; // resultado final após crop
+
+    document.getElementById("a-foto").addEventListener("change", async () => {
+      const file = document.getElementById("a-foto").files[0];
+      if (!file) return;
+
+      const result = await abrirCropper(file);
+      // Limpa o input para permitir re-seleção do mesmo arquivo
+      document.getElementById("a-foto").value = "";
+
+      if (!result) return; // cancelou
+
+      _fotoBase64Final = result;
+      document.getElementById("preview-foto").innerHTML = `
+        <div class="foto-preview-wrap">
+          <img class="foto-preview-thumb" src="${result}" alt="Preview"
+               onclick="abrirLightbox('${result}','Prévia da foto')">
+          <div class="foto-preview-info">
+            <strong>Foto ajustada</strong>
+            <span>Clique na imagem para ampliar</span>
+            <span style="margin-top:4px;">
+              <button class="btn btn-ghost btn-sm" style="padding:2px 8px;font-size:0.75rem;"
+                      onclick="document.getElementById('a-foto').click()">
+                <i class="bi bi-arrow-repeat"></i> Trocar foto
+              </button>
+            </span>
+          </div>
+        </div>`;
+    });
+
+    // ════════════════════════════════════════════════════════════
+    // TAB 0 — CADASTRO DE ALUNO
+    // ════════════════════════════════════════════════════════════
+    document.getElementById("btn-salvar-aluno").addEventListener("click", async () => {
+      const nome = document.getElementById("a-nome").value.trim();
+      if (!nome) { Toast.error("Nome é obrigatório"); return; }
+
+      const btn = document.getElementById("btn-salvar-aluno");
+      btn.disabled = true; btn.textContent = "Salvando…";
+
+      try {
+        // Usa a foto já processada pelo cropper (base64) ou faz upload direto se não tiver crop
+        const alunoData = {
+          nome,
+          idade:   parseInt(document.getElementById("a-idade").value)  || 0,
+          peso:    parseFloat(document.getElementById("a-peso").value) || 0,
+          horario: document.getElementById("a-horario").value,
+          foto:    _fotoBase64Final || "",
+        };
+        // Se tiver foto base64 do cropper, salva direto (sem upload de arquivo)
+        await DB.saveAluno(alunoData, null);
+
+        document.getElementById("a-nome").value    = "";
+        document.getElementById("a-foto").value    = "";
+        document.getElementById("a-idade").value   = "";
+        document.getElementById("a-peso").value    = "";
+        document.getElementById("a-horario").value = "18:00";
+        document.getElementById("preview-foto").innerHTML = "";
+        _fotoBase64Final = null;
+        Toast.success("Aluno cadastrado!");
+        setTimeout(() => tabBtns[2].click(), 800);
+      } catch(e) {
+        console.error(e); Toast.error("Erro ao salvar aluno.");
+      } finally {
+        btn.disabled = false; btn.textContent = "Salvar Aluno";
+      }
+    });
+
+    // ════════════════════════════════════════════════════════════
+    // TAB 1 — MONTAR TREINO
+    // ════════════════════════════════════════════════════════════
+    let diasSelecionados = [];   // ["Segunda","Quarta"]
+    let catSelecionada   = null; // "Superior" | "Inferior" | "Cardio"
+    let exercicios       = [];
+    let editIndex        = null;
+    let alunoAtual       = null; // objeto aluno
+
+    async function inicializarAbaMontar() {
+      await popularSelectAluno();
+      esconderFormNovo();
+    }
+
+    async function popularSelectAluno() {
+      const sel    = document.getElementById("t-aluno");
+      const alunos = await DB.getAlunos();
+      sel.innerHTML = '<option value="">— Selecione um aluno —</option>';
+      alunos.sort((a, b) => a.nome.localeCompare(b.nome)).forEach(a => {
+        const opt = document.createElement("option");
+        opt.value = a.id; opt.textContent = `${a.nome} (${a.horario || '—'})`;
+        sel.appendChild(opt);
+      });
+    }
+
+    // Quando muda o aluno → mostra treinos existentes
+    document.getElementById("t-aluno").addEventListener("change", async () => {
+      const alunoId = document.getElementById("t-aluno").value;
+      if (!alunoId) {
+        document.getElementById("treinos-existentes-wrap").style.display = "none";
+        document.getElementById("btn-novo-treino-wrap").style.display    = "none";
+        esconderFormNovo();
+        return;
+      }
+      alunoAtual = await DB.getAluno(alunoId);
+      await renderTreinosExistentes(alunoId);
+      document.getElementById("btn-novo-treino-wrap").style.display = "block";
+      esconderFormNovo();
+    });
+
+    // Renderiza os treinos já cadastrados do aluno
+    async function renderTreinosExistentes(alunoId) {
+      const wrap   = document.getElementById("treinos-existentes-wrap");
+      const lista  = document.getElementById("treinos-existentes-lista");
+      const treinos = await DB.getTreinosByAluno(alunoId);
+
+      if (treinos.length === 0) {
+        wrap.style.display = "none";
+        return;
+      }
+
+      // Ordena por dia
+      const ordemDias = ["Segunda","Terca","Quarta","Quinta","Sexta","Sabado","Domingo"];
+      treinos.sort((a, b) => ordemDias.indexOf(a.dia) - ordemDias.indexOf(b.dia));
+
+      const nomeDia = { Segunda:"Segunda",Terca:"Terça",Quarta:"Quarta",Quinta:"Quinta",
+                        Sexta:"Sexta",Sabado:"Sábado",Domingo:"Domingo" };
+
+      lista.innerHTML = treinos.map(t => `
+        <div class="treino-existente-item">
+          <div class="treino-existente-info">
+            <div class="treino-existente-nome">${t.nome}</div>
+            <div class="treino-existente-meta">
+              <span class="badge-dia">${nomeDia[t.dia] || t.dia}</span>
+              <span class="badge-cat ${t.categoria}">${t.categoria}</span>
+              ${t.exercicios?.length || 0} exercício(s)
+            </div>
+          </div>
+          <div class="treino-existente-actions">
+            <button class="btn btn-secondary btn-sm" onclick="editarTreino('${t.id}')">
+              <i class="bi bi-pencil"></i>
+            </button>
+            <button class="btn btn-danger btn-sm" onclick="removerTreino('${t.id}','${t.nome.replace(/'/g,"\\'")}')">
+              <i class="bi bi-trash"></i>
+            </button>
+          </div>
+        </div>`).join("");
+
+      wrap.style.display = "block";
+    }
+
+    // ── Chips de dia ──────────────────────────────────────────
+    document.querySelectorAll(".dia-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        const dia = chip.dataset.dia;
+        if (diasSelecionados.includes(dia)) {
+          diasSelecionados = diasSelecionados.filter(d => d !== dia);
+          chip.classList.remove("active");
+        } else {
+          diasSelecionados.push(dia);
+          chip.classList.add("active");
+        }
+      });
+    });
+
+    // ── Botões de categoria ───────────────────────────────────
+    document.querySelectorAll(".cat-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        catSelecionada = btn.dataset.cat;
+        document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    // ── Abre form de novo treino ──────────────────────────────
+    document.getElementById("btn-novo-treino").addEventListener("click", () => {
+      mostrarFormNovo();
+    });
+
+    document.getElementById("btn-cancelar-treino").addEventListener("click", () => {
+      esconderFormNovo();
+    });
+
+    function mostrarFormNovo(treino = null) {
+      // Limpa/preenche form
+      if (treino) {
+        // Modo edição
+        document.getElementById("t-nome").value = treino.nome;
+        diasSelecionados = [treino.dia];
+        catSelecionada   = treino.categoria;
+        exercicios       = treino.exercicios ? treino.exercicios.map(e => ({...e})) : [];
+
+        // Marca chips
+        document.querySelectorAll(".dia-chip").forEach(c => {
+          c.classList.toggle("active", c.dataset.dia === treino.dia);
+        });
+        document.querySelectorAll(".cat-btn").forEach(b => {
+          b.classList.toggle("active", b.dataset.cat === treino.categoria);
+        });
+      } else {
+        // Modo criação — limpa tudo
+        document.getElementById("t-nome").value = "";
+        diasSelecionados = [];
+        catSelecionada   = null;
+        exercicios       = [];
+        document.querySelectorAll(".dia-chip").forEach(c => c.classList.remove("active"));
+        document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      }
+      renderExercicioEditor();
+      document.getElementById("form-novo-treino").style.display    = "block";
+      document.getElementById("btn-novo-treino-wrap").style.display = "none";
+    }
+
+    function esconderFormNovo() {
+      document.getElementById("form-novo-treino").style.display    = "none";
+      document.getElementById("btn-novo-treino-wrap").style.display =
+        document.getElementById("t-aluno").value ? "block" : "none";
+      _treinoEditandoId = null;
+    }
+
+    // ── Editar treino existente ───────────────────────────────
+    let _treinoEditandoId = null;
+
+    window.editarTreino = async (treinoId) => {
+      const treinos = await DB.getTreinosByAluno(document.getElementById("t-aluno").value);
+      const t = treinos.find(x => x.id === treinoId);
+      if (!t) return;
+      _treinoEditandoId = treinoId;
+      mostrarFormNovo(t);
+    };
+
+    // ── Remover treino ────────────────────────────────────────
+    window.removerTreino = (treinoId, nome) => {
+      confirmAction(`Remover o treino <strong>${nome}</strong>?`, async () => {
+        await DB.deleteTreino(treinoId);
+        await renderTreinosExistentes(document.getElementById("t-aluno").value);
+        Toast.success("Treino removido.");
+      });
+    };
+
+    // ── Salvar treino ─────────────────────────────────────────
+    document.getElementById("btn-salvar-treino").addEventListener("click", async () => {
+      const alunoId = document.getElementById("t-aluno").value;
+      const nome    = document.getElementById("t-nome").value.trim();
+
+      if (!alunoId)                    { Toast.error("Selecione um aluno"); return; }
+      if (diasSelecionados.length === 0) { Toast.error("Selecione ao menos um dia"); return; }
+      if (!catSelecionada)             { Toast.error("Selecione a categoria"); return; }
+      if (!nome)                       { Toast.error("Nome do treino é obrigatório"); return; }
+      if (exercicios.length === 0)     { Toast.error("Adicione ao menos 1 exercício"); return; }
+
+      const btn = document.getElementById("btn-salvar-treino");
+      btn.disabled = true; btn.textContent = "Salvando…";
+
+      try {
+        if (_treinoEditandoId) {
+          // ── Modo edição: atualiza somente este treino ────────
+          await DB.saveTreino({
+            id: _treinoEditandoId,
+            alunoId,
+            dia:       diasSelecionados[0], // em edição usa o 1º dia selecionado
+            categoria: catSelecionada,
+            nome,
+            exercicios: exercicios.map(e => ({...e})),
+          });
+          Toast.success("Treino atualizado!");
+        } else {
+          // ── Modo criação: cria um treino para cada dia selecionado,
+          //    mas verifica duplicata (mesmo dia + categoria) antes de salvar
+          let erros = 0;
+          for (const dia of diasSelecionados) {
+            const existente = await DB.getTreinoByDiaCategoria(alunoId, dia, catSelecionada);
+            if (existente) {
+              Toast.error(`Já existe um treino ${catSelecionada} na ${dia}. Edite o existente.`);
+              erros++;
+              continue;
+            }
+            await DB.saveTreino({
+              alunoId,
+              dia,
+              categoria: catSelecionada,
+              nome,
+              exercicios: exercicios.map(e => ({...e})),
+            });
+          }
+          if (erros === 0) Toast.success("Treino(s) salvo(s) com sucesso!");
+        }
+
+        esconderFormNovo();
+        await renderTreinosExistentes(alunoId);
+      } catch(e) {
+        console.error(e); Toast.error("Erro ao salvar treino.");
+      } finally {
+        btn.disabled = false; btn.textContent = "Salvar Treino";
+      }
+    });
+
+    // ════════════════════════════════════════════════════════════
+    // EDITOR DE EXERCÍCIOS
+    // ════════════════════════════════════════════════════════════
+    function renderExercicioEditor() {
+      const cont = document.getElementById("exercicio-list-editor");
+      if (exercicios.length === 0) {
+        cont.innerHTML = `<div style="text-align:center;color:var(--white-faint);padding:16px 0;font-size:0.85rem;">Nenhum exercício adicionado</div>`;
+        return;
+      }
+      cont.innerHTML = exercicios.map((ex, i) => `
+        <div class="admin-list-item">
+          <div class="item-info" style="flex-wrap:wrap;gap:8px;">
+            <span style="width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-size:0.73rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">${i+1}</span>
+            <div>
+              <div class="item-name">${ex.nome}</div>
+              <div class="item-meta">${ex.series}x${ex.reps} · ${ex.carga}kg</div>
+            </div>
+          </div>
+          <div class="item-actions">
+            <button class="btn btn-ghost btn-sm" onclick="editExercicio(${i})"><i class="bi bi-pencil"></i></button>
+            <button class="btn btn-danger btn-sm" onclick="removeExercicio(${i})"><i class="bi bi-x"></i></button>
+          </div>
+        </div>`).join("");
+    }
+
+    window.removeExercicio = (i) => { exercicios.splice(i, 1); renderExercicioEditor(); };
+
+    window.editExercicio = (i) => {
+      editIndex = i;
+      const ex = exercicios[i];
+      document.getElementById("m-ex-nome").value   = ex.nome;
+      document.getElementById("m-ex-series").value = ex.series;
+      document.getElementById("m-ex-reps").value   = ex.reps;
+      document.getElementById("m-ex-carga").value  = ex.carga;
+      document.getElementById("modal-exercicio").classList.remove("d-none");
+    };
+
+    document.getElementById("btn-add-ex").addEventListener("click", () => {
+      editIndex = null;
+      document.getElementById("m-ex-nome").value   = "";
+      document.getElementById("m-ex-series").value = 3;
+      document.getElementById("m-ex-reps").value   = 12;
+      document.getElementById("m-ex-carga").value  = 0;
+      document.getElementById("modal-exercicio").classList.remove("d-none");
+    });
+
+    document.getElementById("modal-ex-close").onclick =
+    document.getElementById("modal-ex-cancel").onclick = () =>
+      document.getElementById("modal-exercicio").classList.add("d-none");
+
+    document.getElementById("modal-ex-save").addEventListener("click", () => {
+      const nome   = document.getElementById("m-ex-nome").value.trim();
+      const series = parseInt(document.getElementById("m-ex-series").value)  || 3;
+      const reps   = parseInt(document.getElementById("m-ex-reps").value)    || 12;
+      const carga  = parseFloat(document.getElementById("m-ex-carga").value) || 0;
+      if (!nome) { Toast.error("Nome obrigatório"); return; }
+      if (editIndex === null) {
+        exercicios.push({ nome, series, reps, carga });
+      } else {
+        exercicios[editIndex] = { nome, series, reps, carga };
+        editIndex = null;
+      }
+      document.getElementById("modal-exercicio").classList.add("d-none");
+      renderExercicioEditor();
+    });
+
+    // ════════════════════════════════════════════════════════════
+    // TAB 2 — LISTA DE ALUNOS
+    // ════════════════════════════════════════════════════════════
+    async function renderListaAlunos(filter = "") {
+      const cont = document.getElementById("lista-alunos");
+      cont.innerHTML = "<p style='color:var(--white-faint);'>Carregando…</p>";
+      let alunos = await DB.getAlunos();
+      if (filter) alunos = alunos.filter(a => a.nome.toLowerCase().includes(filter.toLowerCase()));
+      alunos.sort((a, b) => a.nome.localeCompare(b.nome));
+
+      if (alunos.length === 0) {
+        cont.innerHTML = `<div class="empty-state"><p>Nenhum aluno encontrado.</p></div>`;
+        return;
+      }
+
+      const treinos = await DB.getTreinos();
+      const treinoMap = {};
+      treinos.forEach(t => {
+        if (!treinoMap[t.alunoId]) treinoMap[t.alunoId] = 0;
+        treinoMap[t.alunoId]++;
+      });
+
+      cont.innerHTML = alunos.map(a => {
+        const initials   = Fmt.initials(a.nome);
+        const qtdTreinos = treinoMap[a.id] || 0;
+        return `
+          <div class="admin-list-item">
+            <div class="item-info">
+              <div class="student-avatar" style="width:40px;height:40px;${a.foto ? 'cursor:zoom-in;' : ''}"
+                   onclick="${a.foto ? `abrirLightbox(this.querySelector('img').src,'${a.nome.replace(/'/g,"\\'")}')` : ''}">
+                ${a.foto
+                  ? `<img src="${a.foto}" alt="${a.nome}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;transition:transform .15s;" onerror="this.parentElement.textContent='${initials}'">`
+                  : initials}
+              </div>
+              <div>
+                <div class="item-name">${a.nome}</div>
+                <div class="item-meta">${a.horario||'—'} · ${Fmt.idade(a.idade)} · ${Fmt.peso(a.peso)}</div>
+              </div>
+            </div>
+            <div class="item-actions">
+              <span style="font-size:0.72rem;color:${qtdTreinos>0?'#22c474':'var(--white-faint)'}">
+                ${qtdTreinos > 0 ? `✔ ${qtdTreinos} treino(s)` : 'Sem treino'}
+              </span>
+              <a href="aluno.html?id=${a.id}" class="btn btn-secondary btn-sm">Ver</a>
+              ${session.role==="admin"
+                ? `<button class="btn btn-danger btn-sm" onclick="deletarAluno('${a.id}','${a.nome.replace(/'/g,"\\'")}')">✕</button>`
+                : ''}
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    window.deletarAluno = (id, nome) => {
+      confirmAction(`Remover <strong>${nome}</strong> e todos os treinos?`, async () => {
+        await DB.deleteAluno(id);
+        renderListaAlunos(document.getElementById("lista-search").value);
+        Toast.success("Aluno removido.");
+      });
+    };
+
+    document.getElementById("lista-search").addEventListener("input", e => {
+      renderListaAlunos(e.target.value);
+    });
+
+    // ════════════════════════════════════════════════════════════
+    // TAB 3 — USUÁRIOS (admin)
+    // ════════════════════════════════════════════════════════════
+    async function renderListaUsuarios() {
+      const cont  = document.getElementById("lista-usuarios");
+      const users = await getUsers();
+      if (users.length === 0) {
+        cont.innerHTML = `<p style="color:var(--white-faint);font-size:0.85rem;">Nenhum perfil registrado.</p>`;
+        return;
+      }
+      cont.innerHTML = users.map(u => `
+        <div class="admin-list-item">
+          <div class="item-info">
+            <div style="width:36px;height:36px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:700;color:#fff;flex-shrink:0">
+              ${Fmt.initials(u.name)}
+            </div>
+            <div>
+              <div class="item-name">${u.name}</div>
+              <div class="item-meta" style="font-size:0.7rem;">${u.uid}</div>
+            </div>
+          </div>
+          <div class="item-actions">
+            <span class="role-badge ${u.role}">${u.role}</span>
+            ${u.uid !== session.uid
+              ? `<button class="btn btn-danger btn-sm" onclick="removerUsuario('${u.uid}','${u.name.replace(/'/g,"\\'")}')">✕</button>`
+              : '<span style="font-size:0.72rem;color:var(--red)">Você</span>'}
+          </div>
+        </div>`).join("");
+    }
+
+    window.removerUsuario = (uid, nome) => {
+      confirmAction(`Remover perfil de <strong>${nome}</strong>?`, async () => {
+        await removeUserProfile(uid);
+        renderListaUsuarios();
+        Toast.success("Perfil removido.");
+      });
+    };
+
+    document.getElementById("btn-add-usuario").addEventListener("click", async () => {
+      if (session.role !== "admin") { Toast.error("Apenas admins podem fazer isso"); return; }
+      const uid  = document.getElementById("u-uid").value.trim();
+      const nome = document.getElementById("u-nome").value.trim();
+      const role = document.getElementById("u-role").value;
+      if (!uid || !nome) { Toast.error("Preencha UID e nome"); return; }
+      await saveUserProfile(uid, { name: nome, role });
+      document.getElementById("u-uid").value  = "";
+      document.getElementById("u-nome").value = "";
+      renderListaUsuarios();
+      Toast.success("Perfil salvo!");
+    });
+
+  </script>
+</body>
+</html>
