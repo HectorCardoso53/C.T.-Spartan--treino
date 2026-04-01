@@ -73,12 +73,23 @@ export const Fmt = {
 
 // --------------------------------------------------------
 // NAVBAR RENDERER
+// Label do role:
+//   editor / admin → "Admin"
+//   viewer         → "Auxiliar"
 // --------------------------------------------------------
 export function renderNavbar(container) {
   const session = Auth.getSession();
   if (!session || !container) return;
+
   const initials  = Fmt.initials(session.name);
-  const roleLabel = session.role === "admin" ? "Admin" : "Auxiliar";
+  // editor / admin → "Admin" | viewer → "Auxiliar"
+  const roleLabel = (session.role === "editor" || session.role === "admin")
+    ? "Admin"
+    : "Auxiliar";
+
+  // Mostra o nome completo do usuário
+  const nomeExibido = session.name || session.email || "Usuário";
+
   container.innerHTML = `
     <nav class="navbar">
       <div class="navbar-inner">
@@ -90,7 +101,7 @@ export function renderNavbar(container) {
           <div class="user-badge">
             <div class="avatar">${initials}</div>
             <div>
-              <div class="name">${session.name.split(" ")[0]}</div>
+              <div class="name">${nomeExibido}</div>
               <div class="role">${roleLabel}</div>
             </div>
           </div>
@@ -98,7 +109,9 @@ export function renderNavbar(container) {
         </div>
       </div>
     </nav>`;
-  document.getElementById("btn-logout")?.addEventListener("click", () => Auth.logout());
+
+  document.getElementById("btn-logout")
+    ?.addEventListener("click", () => Auth.logout());
 }
 
 // --------------------------------------------------------

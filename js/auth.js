@@ -1,6 +1,5 @@
 // ============================================================
 // js/auth.js — Autenticação via Firebase Authentication
-// Login com e-mail e senha cadastrados no Firebase Console
 // ============================================================
 
 import {
@@ -27,7 +26,6 @@ let _session = null;
 
 // ============================================================
 // INIT — escuta o estado de autenticação do Firebase
-// Chame no topo de cada página antes de qualquer outra coisa
 // ============================================================
 export function initAuth() {
   return new Promise((resolve) => {
@@ -37,8 +35,8 @@ export function initAuth() {
         _session = {
           uid:   user.uid,
           email: user.email,
-          name:  perfil?.name || user.email,
-          role:  perfil?.role || "auxiliar",
+          name:  perfil?.name  || user.email,
+          role:  perfil?.role  || "viewer",  // padrão seguro: somente leitura
         };
       } else {
         _session = null;
@@ -49,7 +47,7 @@ export function initAuth() {
 }
 
 // ============================================================
-// LOGIN — email + senha reais do Firebase Console
+// LOGIN
 // ============================================================
 export async function login(email, password) {
   try {
@@ -58,8 +56,8 @@ export async function login(email, password) {
     _session = {
       uid:   cred.user.uid,
       email: cred.user.email,
-      name:  perfil?.name || cred.user.email,
-      role:  perfil?.role || "auxiliar",
+      name:  perfil?.name  || cred.user.email,
+      role:  perfil?.role  || "viewer",
     };
     return _session;
   } catch (err) {
@@ -95,22 +93,43 @@ export async function requireAuth(redirectUrl = "index.html") {
   return _session;
 }
 
+// ============================================================
+// HELPERS DE ROLE
+// editor → lê e escreve tudo, registra anamneses
+// viewer → somente leitura, não registra anamneses
+// ============================================================
+export function isEditor() {
+  return _session?.role === "editor" || _session?.role === "admin";
+}
+
+export function isViewer() {
+  return !!_session; // qualquer logado pode ler
+}
+
+// Mantém compatibilidade com código antigo que chama isAdmin()
 export function isAdmin() {
-  return _session?.role === "admin";
+  return isEditor();
 }
 
 // ============================================================
 // PERFIL EXTRA no Firestore
 // Coleção: "usuarios" / doc: uid do Firebase Auth
-// Campos:  name (string), role ("admin" | "auxiliar")
 //
-// Como configurar um usuário:
-//   1. Crie no Firebase Console → Authentication → Add user
-//      (preencha e-mail e senha reais)
-//   2. Copie o UID gerado
-//   3. No Firestore → usuarios/{uid} → Adicione os campos:
-//      name: "Nome do usuário"
-//      role: "admin"  ou  "auxiliar"
+// Campos no Firestore:
+//   name:  "Nome do usuário"
+//   role:  "editor"   → lê e escreve, registra anamneses
+//          "viewer"   → somente leitura
+//
+// Como configurar:
+//   Firebase Console → Firestore → usuarios/{uid}
+//   Documento 1:
+//     ID: mWR992Iy5nevIMn1IzGlQHG1HlL2
+//     name: "Rodrigo Pedroso"
+//     role: "editor"
+//   Documento 2:
+//     ID: btb76f0xTTVPWbziF8f5qAzD0W12
+//     name: "Treinadores"
+//     role: "viewer"
 // ============================================================
 async function _getPerfil(uid) {
   try {
@@ -147,6 +166,8 @@ export const Auth = {
   getSession,
   require:           requireAuth,
   isAdmin,
+  isEditor,
+  isViewer,
   getUsers,
   saveUserProfile,
   removeUserProfile,

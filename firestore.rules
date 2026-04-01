@@ -1,34 +1,83 @@
 // ============================================================
-// firestore.rules — Regras de segurança do Firestore
-// Cole no Firebase Console > Firestore > Rules
+// firestore.rules
+//
+// PERFIS DE ACESSO:
+//   editor  → lê e escreve em tudo (personal / auxiliar)
+//   viewer  → somente leitura       (observador / acesso restrito)
+//
+// Os perfis ficam em /userProfiles/{uid}  com campo role: "editor"|"viewer"
+// Esse documento é criado manualmente pelo admin no Firebase Console
+// ou via código com permissão de admin.
 // ============================================================
 
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Usuários autenticados podem ler/escrever alunos
+    // ── Helpers ───────────────────────────────────────────
+    function autenticado() {
+      return request.auth != null;
+    }
+
+    function perfil() {
+      return get(/databases/$(database)/documents/userProfiles/$(request.auth.uid)).data;
+    }
+
+    function isEditor() {
+      return autenticado() && perfil().role == "editor";
+    }
+
+    function isViewer() {
+      return autenticado() && (perfil().role == "viewer" || perfil().role == "editor");
+    }
+
+    // ── userProfiles ──────────────────────────────────────
+    // Cada usuário pode ler o próprio perfil (para saber seu role).
+    // Somente um editor pode criar/editar perfis (ou faça via Admin SDK).
+    match /userProfiles/{uid} {
+      allow read:   if autenticado() && request.auth.uid == uid;
+      allow write:  if isEditor();
+    }
+
+    // ── alunos ────────────────────────────────────────────
     match /alunos/{alunoId} {
-      allow read, write: if request.auth != null;
+      allow read:   if isViewer();
+      allow write:  if isEditor();
     }
 
-    // Usuários autenticados podem ler/escrever treinos
+    // ── treinos ───────────────────────────────────────────
     match /treinos/{treinoId} {
-      allow read, write: if request.auth != null;
+      allow read:   if isViewer();
+      allow write:  if isEditor();
     }
 
-    // Usuários autenticados podem ler/escrever execuções
-    match /execucoes/{execId} {
-      allow read, write: if request.auth != null;
+    // ── execucoes ─────────────────────────────────────────
+    match /execucoes/{docId} {
+      allow read:   if isViewer();
+      allow write:  if isEditor();
     }
 
-    // Perfis de usuários: qualquer autenticado pode ler,
-    // apenas o próprio usuário ou admin pode escrever
-    match /usuarios/{uid} {
-      allow read: if request.auth != null;
-      allow write: if request.auth != null
-        && (request.auth.uid == uid
-            || get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.role == "admin");
+    // ── anamneses diárias ─────────────────────────────────
+    // Estrutura: anamneses/{alunoId}/dias/{isoDate}/relatos/{relatoId}
+    match /anamneses/{alunoId}/dias/{isoDate}/relatos/{relatoId} {
+      // Qualquer autenticado com role válido pode ler
+      allow read:  if isViewer();
+
+      // Somente editor pode criar novos relatos
+      // Garante que o uid do relato bate com quem está salvando
+      allow create: if isEditor()
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.texto is string
+                    && request.resource.data.texto.size() > 0
+                    && request.resource.data.texto.size() <= 800;
+
+      // Ninguém edita ou apaga relatos já criados (imutável por design)
+      allow update, delete: if false;
+    }
+
+    // ── Bloqueia tudo o mais ──────────────────────────────
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }

@@ -9,119 +9,70 @@
   <style>
     /* ── Dias da semana ───────────────────────────────────── */
     .dias-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px;
     }
     .dia-chip {
-      padding: 7px 14px;
-      border-radius: 40px;
+      padding: 7px 14px; border-radius: 40px;
       border: 1.5px solid var(--black-border);
-      background: var(--black-elevated);
-      color: var(--white-muted);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.18s;
-      user-select: none;
+      background: var(--black-elevated); color: var(--white-muted);
+      font-size: 0.82rem; font-weight: 600; cursor: pointer;
+      transition: all 0.18s; user-select: none;
     }
-    .dia-chip.active {
-      border-color: var(--red);
-      background: var(--red);
-      color: #fff;
-    }
+    .dia-chip.active { border-color: var(--red); background: var(--red); color: #fff; }
+
     /* ── Categorias ──────────────────────────────────────── */
-    .cat-grid {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
+    .cat-grid { display: flex; gap: 10px; margin-bottom: 20px; }
     .cat-btn {
-      flex: 1;
-      padding: 10px 6px;
-      border-radius: 10px;
+      flex: 1; padding: 10px 6px; border-radius: 10px;
       border: 1.5px solid var(--black-border);
-      background: var(--black-elevated);
-      color: var(--white-muted);
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.18s;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
+      background: var(--black-elevated); color: var(--white-muted);
+      font-size: 0.8rem; font-weight: 700; text-align: center;
+      cursor: pointer; transition: all 0.18s;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
     }
     .cat-btn i { font-size: 1.3rem; }
-    .cat-btn.active {
-      border-color: var(--red);
-      color: #fff;
-      background: rgba(220,38,38,0.18);
-    }
-    /* ── Painel de treinos existentes ─────────────────────── */
-    .treinos-existentes {
-      margin-bottom: 20px;
-    }
+    .cat-btn.active { border-color: var(--red); color: #fff; background: rgba(220,38,38,0.18); }
+
+    /* ── Treinos existentes ───────────────────────────────── */
+    .treinos-existentes { margin-bottom: 20px; }
     .treino-existente-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--black-elevated);
-      border: 1px solid var(--black-border);
-      border-radius: 10px;
-      padding: 10px 14px;
-      margin-bottom: 8px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--black-elevated); border: 1px solid var(--black-border);
+      border-radius: 10px; padding: 10px 14px; margin-bottom: 8px;
     }
     .treino-existente-info { display: flex; flex-direction: column; gap: 2px; }
     .treino-existente-nome { font-size: 0.9rem; font-weight: 600; color: var(--white); }
     .treino-existente-meta { font-size: 0.75rem; color: var(--white-muted); }
     .treino-existente-actions { display: flex; gap: 6px; }
     .badge-dia {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 20px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      background: var(--red);
-      color: #fff;
-      margin-right: 4px;
+      display: inline-block; padding: 2px 8px; border-radius: 20px;
+      font-size: 0.7rem; font-weight: 700; background: var(--red); color: #fff; margin-right: 4px;
     }
     .badge-cat {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 20px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      margin-right: 4px;
+      display: inline-block; padding: 2px 8px; border-radius: 20px;
+      font-size: 0.7rem; font-weight: 700; margin-right: 4px;
     }
     .badge-cat.Superior { background: #2563eb22; color: #60a5fa; border: 1px solid #2563eb44; }
     .badge-cat.Inferior { background: #16a34a22; color: #4ade80; border: 1px solid #16a34a44; }
-    /* ── Form novo treino ────────────────────────────────── */
+    .badge-cat.Cardio   { background: #d9770622; color: #fbbf24; border: 1px solid #d9770644; }
+
+    /* ── Form novo treino ─────────────────────────────────── */
     .form-treino-novo {
-      background: var(--black-card);
-      border: 1px solid var(--black-border);
-      border-radius: 14px;
-      padding: 18px;
-      margin-top: 16px;
+      background: var(--black-card); border: 1px solid var(--black-border);
+      border-radius: 14px; padding: 18px; margin-top: 16px;
     }
 
     /* ── Upload de foto ──────────────────────────────────── */
     .foto-upload-area {
-      border: 2px dashed var(--black-border);
-      border-radius: 12px;
-      padding: 20px;
-      text-align: center;
-      cursor: pointer;
-      transition: border-color 0.2s;
-      background: var(--black-elevated);
+      border: 2px dashed var(--black-border); border-radius: 12px;
+      padding: 20px; text-align: center; cursor: pointer;
+      transition: border-color 0.2s; background: var(--black-elevated);
     }
     .foto-upload-area:hover { border-color: var(--red); }
     .foto-upload-area i { font-size: 2rem; color: var(--white-faint); display: block; margin-bottom: 6px; }
     .foto-upload-area p  { font-size: 0.82rem; color: var(--white-muted); margin: 0; }
 
-    /* ── Cropper overlay ─────────────────────────────────── */
+    /* ── Cropper ─────────────────────────────────────────── */
     .cropper-overlay {
       position: fixed; inset: 0; z-index: 1000;
       background: rgba(0,0,0,0.93);
@@ -132,11 +83,10 @@
     .cropper-overlay.d-none { display: none; }
     .cropper-title { color: var(--white); font-size: 1rem; font-weight: 700; align-self: flex-start; }
     .cropper-viewport {
-      width: min(320px, 88vw); height: min(320px, 88vw);
-      border-radius: 50%; overflow: hidden;
-      border: 3px solid var(--red);
-      position: relative; background: #111;
-      cursor: grab; user-select: none; touch-action: none;
+      width: min(320px, 88vw); height: min(320px, 88vw); border-radius: 50%;
+      overflow: hidden; border: 3px solid var(--red);
+      position: relative; background: #111; cursor: grab;
+      user-select: none; touch-action: none;
     }
     .cropper-viewport:active { cursor: grabbing; }
     .cropper-viewport canvas { position: absolute; transform-origin: top left; }
@@ -146,51 +96,43 @@
     .cropper-actions { display: flex; gap: 10px; width: min(320px, 88vw); }
     .cropper-actions button { flex: 1; }
 
-    /* ── Preview da foto recortada ───────────────────────── */
+    /* ── Preview foto ─────────────────────────────────────── */
     .foto-preview-wrap {
       display: flex; align-items: center; gap: 12px;
-      background: var(--black-elevated);
-      border: 1px solid var(--black-border);
+      background: var(--black-elevated); border: 1px solid var(--black-border);
       border-radius: 12px; padding: 12px 14px; margin-top: 8px;
     }
     .foto-preview-thumb {
-      width: 60px; height: 60px; border-radius: 50%;
-      object-fit: cover; border: 2px solid var(--red);
-      cursor: zoom-in; flex-shrink: 0; transition: transform 0.15s;
+      width: 60px; height: 60px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--red); cursor: zoom-in; flex-shrink: 0; transition: transform 0.15s;
     }
     .foto-preview-thumb:hover { transform: scale(1.06); }
     .foto-preview-info { flex: 1; }
     .foto-preview-info span   { font-size: 0.78rem; color: var(--white-muted); display: block; }
     .foto-preview-info strong { font-size: 0.88rem; color: var(--white); }
 
-    /* ── Lightbox ────────────────────────────────────────── */
+    /* ── Lightbox ─────────────────────────────────────────── */
     .lightbox-overlay {
-      position: fixed; inset: 0; z-index: 2000;
-      background: rgba(0,0,0,0.96);
+      position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,0.96);
       display: flex; align-items: center; justify-content: center;
       cursor: zoom-out; animation: fadeIn 0.2s ease;
     }
     .lightbox-overlay.d-none { display: none; }
     .lightbox-overlay img {
-      max-width: 88vw; max-height: 88vh;
-      border-radius: 16px;
-      border: 2px solid rgba(255,255,255,0.12);
-      box-shadow: 0 0 80px rgba(0,0,0,0.8);
+      max-width: 88vw; max-height: 88vh; border-radius: 16px;
+      border: 2px solid rgba(255,255,255,0.12); box-shadow: 0 0 80px rgba(0,0,0,0.8);
       object-fit: contain; animation: zoomIn 0.22s ease;
     }
     .lightbox-nome {
       position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
-      background: rgba(0,0,0,0.72); color: #fff;
-      font-size: 0.9rem; font-weight: 600;
-      padding: 7px 20px; border-radius: 40px;
-      backdrop-filter: blur(8px); white-space: nowrap;
+      background: rgba(0,0,0,0.72); color: #fff; font-size: 0.9rem; font-weight: 600;
+      padding: 7px 20px; border-radius: 40px; backdrop-filter: blur(8px); white-space: nowrap;
     }
     .lightbox-close {
       position: absolute; top: 16px; right: 16px;
       background: rgba(255,255,255,0.1); border: none; color: #fff;
-      font-size: 1.4rem; cursor: pointer;
-      width: 40px; height: 40px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; cursor: pointer; width: 40px; height: 40px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
       transition: background 0.15s;
     }
     .lightbox-close:hover { background: var(--red); }
@@ -198,64 +140,51 @@
       from { transform: scale(0.86); opacity: 0; }
       to   { transform: scale(1);    opacity: 1; }
     }
-    .avatar-clicavel { cursor: zoom-in; transition: transform 0.15s; }
-    .avatar-clicavel:hover { transform: scale(1.1); }
 
-    /* ── Anamnese ────────────────────────────────────────── */
+    /* ── Anamnese ─────────────────────────────────────────── */
     .anamnese-wrap {
-      background: var(--black-elevated);
-      border: 1px solid var(--black-border);
-      border-radius: 12px;
-      padding: 16px;
-      margin-top: 4px;
+      background: var(--black-elevated); border: 1px solid var(--black-border);
+      border-radius: 12px; padding: 16px; margin-top: 4px;
     }
     .anamnese-wrap textarea {
-      width: 100%;
-      background: transparent;
-      border: none;
-      color: var(--white);
-      font-family: var(--font-body, sans-serif);
-      font-size: 0.9rem;
-      line-height: 1.6;
-      resize: vertical;
-      min-height: 110px;
-      outline: none;
+      width: 100%; background: transparent; border: none; color: var(--white);
+      font-family: var(--font-body, sans-serif); font-size: 0.9rem;
+      line-height: 1.6; resize: vertical; min-height: 110px; outline: none;
     }
     .anamnese-wrap textarea::placeholder { color: var(--white-faint); }
     .anamnese-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding-top: 10px;
-      border-top: 1px solid var(--black-border);
-      margin-top: 10px;
+      display: flex; flex-wrap: wrap; gap: 6px;
+      padding-top: 10px; border-top: 1px solid var(--black-border); margin-top: 10px;
     }
     .anamnese-chip {
-      padding: 4px 10px;
-      border-radius: 20px;
-      border: 1px solid var(--black-border);
-      background: var(--black-card, #111);
-      color: var(--white-muted);
-      font-size: 0.74rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.16s;
+      padding: 4px 10px; border-radius: 20px; border: 1px solid var(--black-border);
+      background: var(--black-card); color: var(--white-muted);
+      font-size: 0.74rem; font-weight: 600; cursor: pointer; transition: all 0.16s;
       user-select: none;
     }
-    .anamnese-chip:hover {
-      border-color: var(--red);
-      color: var(--white);
+    .anamnese-chip:hover { border-color: var(--red); color: var(--white); }
+    .anamnese-contador { font-size: 0.7rem; color: var(--white-faint); text-align: right; margin-top: 6px; }
+
+    /* ── VIEWER — modo somente leitura ───────────────────────
+       Desativa interação em campos e botões de ação           */
+    body.viewer-mode .viewer-hide          { display: none !important; }
+    body.viewer-mode .viewer-disabled      { pointer-events: none; opacity: 0.45; }
+    body.viewer-mode input,
+    body.viewer-mode select,
+    body.viewer-mode textarea              { pointer-events: none; opacity: 0.6; }
+    body.viewer-mode .foto-upload-area     { pointer-events: none; opacity: 0.5; cursor: default; }
+    body.viewer-mode .dia-chip             { pointer-events: none; }
+    body.viewer-mode .cat-btn              { pointer-events: none; }
+    body.viewer-mode .anamnese-chip        { pointer-events: none; }
+
+    .viewer-banner {
+      display: none;
+      background: rgba(251,191,36,0.10); border: 1px solid rgba(251,191,36,0.30);
+      border-radius: 10px; padding: 10px 16px; margin-bottom: 16px;
+      font-size: 0.82rem; color: #fbbf24;
+      align-items: center; gap: 8px;
     }
-    .anamnese-chip.inserindo {
-      opacity: 0.6;
-      pointer-events: none;
-    }
-    .anamnese-contador {
-      font-size: 0.7rem;
-      color: var(--white-faint);
-      text-align: right;
-      margin-top: 6px;
-    }
+    body.viewer-mode .viewer-banner { display: flex; }
   </style>
 </head>
 <body class="page">
@@ -273,6 +202,12 @@
   </div>
 
   <div class="main-content">
+
+    <!-- Banner somente leitura (visível apenas para viewer) -->
+    <div class="viewer-banner">
+      <i class="bi bi-eye-fill"></i>
+      <span>Você está no modo <strong>somente leitura</strong>. Edições, cadastros e exclusões estão desativados.</span>
+    </div>
 
     <!-- Tabs -->
     <div class="tabs" id="main-tabs">
@@ -299,13 +234,13 @@
           <span class="title-icon"><i class="bi bi-person"></i></span> Dados do Aluno
         </div>
 
-        <!-- NOME -->
+        <!-- Nome -->
         <div class="form-group">
           <label>Nome Completo *</label>
           <input type="text" id="a-nome" placeholder="Ex: Ana Paula Silva">
         </div>
 
-        <!-- ══ ANAMNESE ══════════════════════════════════════ -->
+        <!-- Anamnese -->
         <div class="form-group">
           <label style="display:flex;align-items:center;gap:6px;">
             <i class="bi bi-clipboard-pulse" style="color:var(--red);"></i>
@@ -316,10 +251,9 @@
           </label>
           <div class="anamnese-wrap">
             <textarea id="a-anamnese"
-              placeholder="Ex: Aluno relata dor lombar leve. Sedentário há 2 anos. Sem restrições médicas formais. Objetivo: hipertrofia. Pressão arterial normal (120/80)."
+              placeholder="Ex: Aluno relata dor lombar leve. Sedentário há 2 anos. Sem restrições médicas formais. Objetivo: hipertrofia."
               maxlength="1000"></textarea>
             <div class="anamnese-contador"><span id="anamnese-count">0</span>/1000</div>
-            <!-- Atalhos rápidos -->
             <div class="anamnese-chips">
               <span style="font-size:0.7rem;color:var(--white-faint);align-self:center;margin-right:2px;">Atalhos:</span>
               <div class="anamnese-chip" data-texto="Sem restrições médicas.">Sem restrições</div>
@@ -337,12 +271,12 @@
             </div>
           </div>
         </div>
-        <!-- ══ FIM ANAMNESE ══════════════════════════════════ -->
 
-        <!-- FOTO -->
+        <!-- Foto -->
         <div class="form-group">
           <label>Foto</label>
-          <div class="foto-upload-area" id="foto-upload-area" onclick="document.getElementById('a-foto').click()">
+          <div class="foto-upload-area viewer-disabled" id="foto-upload-area"
+               onclick="document.getElementById('a-foto').click()">
             <i class="bi bi-camera"></i>
             <p>Clique para selecionar uma foto</p>
             <p style="font-size:0.74rem;color:var(--white-faint);margin-top:4px;">JPG, PNG ou WEBP</p>
@@ -365,27 +299,20 @@
         <div class="form-group">
           <label>Horário do Treino *</label>
           <select id="a-horario">
-            <option value="06:00">06:00</option>
-            <option value="07:00">07:00</option>
-            <option value="08:00">08:00</option>
-            <option value="09:00">09:00</option>
-            <option value="10:00">10:00</option>
-            <option value="11:00">11:00</option>
-            <option value="12:00">12:00</option>
-            <option value="13:00">13:00</option>
-            <option value="14:00">14:00</option>
-            <option value="15:00">15:00</option>
-            <option value="16:00">16:00</option>
-            <option value="17:00">17:00</option>
-            <option value="18:00" selected>18:00</option>
-            <option value="19:00">19:00</option>
-            <option value="20:00">20:00</option>
-            <option value="21:00">21:00</option>
+            <option value="06:00">06:00</option><option value="07:00">07:00</option>
+            <option value="08:00">08:00</option><option value="09:00">09:00</option>
+            <option value="10:00">10:00</option><option value="11:00">11:00</option>
+            <option value="12:00">12:00</option><option value="13:00">13:00</option>
+            <option value="14:00">14:00</option><option value="15:00">15:00</option>
+            <option value="16:00">16:00</option><option value="17:00">17:00</option>
+            <option value="18:00" selected>18:00</option><option value="19:00">19:00</option>
+            <option value="20:00">20:00</option><option value="21:00">21:00</option>
             <option value="22:00">22:00</option>
           </select>
         </div>
 
-        <button type="button" class="btn btn-primary btn-lg" id="btn-salvar-aluno">
+        <!-- Botão oculto para viewer -->
+        <button type="button" class="btn btn-primary btn-lg viewer-hide" id="btn-salvar-aluno">
           Salvar Aluno
         </button>
       </div>
@@ -400,15 +327,11 @@
           <span class="title-icon"><i class="bi bi-clipboard"></i></span> Montar Treino
         </div>
 
-        <!-- 1. Seleciona aluno -->
         <div class="form-group">
           <label>Selecionar Aluno *</label>
-          <select id="t-aluno">
-            <option value="">— Selecione um aluno —</option>
-          </select>
+          <select id="t-aluno"><option value="">— Selecione um aluno —</option></select>
         </div>
 
-        <!-- Treinos já cadastrados do aluno -->
         <div id="treinos-existentes-wrap" style="display:none;">
           <div class="section-label" style="margin-bottom:10px;">
             <i class="bi bi-journal-check"></i> Treinos Cadastrados
@@ -416,14 +339,12 @@
           <div id="treinos-existentes-lista" class="treinos-existentes"></div>
         </div>
 
-        <!-- Formulário para novo treino -->
-        <div id="form-novo-treino" class="form-treino-novo" style="display:none;">
-
+        <!-- Formulário novo treino — oculto para viewer -->
+        <div id="form-novo-treino" class="form-treino-novo viewer-hide" style="display:none;">
           <div class="section-label" style="margin-bottom:14px;">
             <i class="bi bi-plus-circle"></i> Novo Treino
           </div>
 
-          <!-- 2. Dias da semana (múltipla seleção) -->
           <div class="form-group">
             <label>Dias da Semana *</label>
             <div class="dias-grid" id="dias-grid">
@@ -437,29 +358,20 @@
             </div>
           </div>
 
-          <!-- 3. Categoria -->
           <div class="form-group">
             <label>Categoria *</label>
             <div class="cat-grid" id="cat-grid">
-              <button class="cat-btn" data-cat="Superior">
-                <i class="bi bi-arrow-up-circle"></i>Superior
-              </button>
-              <button class="cat-btn" data-cat="Inferior">
-                <i class="bi bi-arrow-down-circle"></i>Inferior
-              </button>
-              <button class="cat-btn" data-cat="Cardio">
-                <i class="bi bi-heart-pulse"></i>Cardio
-              </button>
+              <button class="cat-btn" data-cat="Superior"><i class="bi bi-arrow-up-circle"></i>Superior</button>
+              <button class="cat-btn" data-cat="Inferior"><i class="bi bi-arrow-down-circle"></i>Inferior</button>
+              <button class="cat-btn" data-cat="Cardio"><i class="bi bi-heart-pulse"></i>Cardio</button>
             </div>
           </div>
 
-          <!-- 4. Nome do treino -->
           <div class="form-group">
             <label>Nome do Treino *</label>
             <input type="text" id="t-nome" placeholder="Ex: Treino A — Peito e Tríceps">
           </div>
 
-          <!-- 5. Exercícios -->
           <div class="section-label" style="margin:16px 0 10px;">Exercícios</div>
           <div id="exercicio-list-editor" style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;"></div>
 
@@ -468,17 +380,15 @@
           </button>
 
           <div style="display:flex;gap:10px;">
-            <button class="btn btn-ghost" id="btn-cancelar-treino" style="flex:1;">
-              Cancelar
-            </button>
+            <button class="btn btn-ghost" id="btn-cancelar-treino" style="flex:1;">Cancelar</button>
             <button class="btn btn-primary" id="btn-salvar-treino" style="flex:2;">
               <i class="bi bi-floppy"></i> Salvar Treino
             </button>
           </div>
         </div>
 
-        <!-- Botão para abrir o form de novo treino -->
-        <div id="btn-novo-treino-wrap" style="display:none; margin-top:16px;">
+        <!-- Botão adicionar treino — oculto para viewer -->
+        <div id="btn-novo-treino-wrap" class="viewer-hide" style="display:none; margin-top:16px;">
           <button class="btn btn-outline w-full" id="btn-novo-treino">
             <i class="bi bi-plus-lg"></i> Adicionar Novo Treino
           </button>
@@ -504,7 +414,7 @@
     </div>
 
     <!-- ══════════════════════════════════════════════════════
-         TAB 3 — USUÁRIOS (admin)
+         TAB 3 — USUÁRIOS (admin/editor)
     ═══════════════════════════════════════════════════════ -->
     <div class="tab-panel" id="tab-3">
       <div class="card">
@@ -532,8 +442,8 @@
         <div class="form-group">
           <label>Perfil</label>
           <select id="u-role">
-            <option value="auxiliar">Auxiliar</option>
-            <option value="admin">Admin</option>
+            <option value="viewer">Viewer (somente leitura)</option>
+            <option value="editor">Editor (leitura e escrita)</option>
           </select>
         </div>
         <button class="btn btn-primary" id="btn-add-usuario">Salvar Perfil</button>
@@ -549,24 +459,12 @@
         <h3><i class="bi bi-pencil"></i> Exercício</h3>
         <button class="modal-close" id="modal-ex-close"><i class="bi bi-x"></i></button>
       </div>
-      <div class="form-group">
-        <label>Nome</label>
-        <input type="text" id="m-ex-nome" placeholder="Ex: Supino Reto">
-      </div>
+      <div class="form-group"><label>Nome</label><input type="text" id="m-ex-nome" placeholder="Ex: Supino Reto"></div>
       <div class="form-row">
-        <div class="form-group">
-          <label>Séries</label>
-          <input type="number" id="m-ex-series" value="3" min="1">
-        </div>
-        <div class="form-group">
-          <label>Reps</label>
-          <input type="number" id="m-ex-reps" value="12" min="1">
-        </div>
+        <div class="form-group"><label>Séries</label><input type="number" id="m-ex-series" value="3" min="1"></div>
+        <div class="form-group"><label>Reps</label><input type="number" id="m-ex-reps" value="12" min="1"></div>
       </div>
-      <div class="form-group">
-        <label>Carga (kg)</label>
-        <input type="number" id="m-ex-carga" value="0" min="0" step="2.5">
-      </div>
+      <div class="form-group"><label>Carga (kg)</label><input type="number" id="m-ex-carga" value="0" min="0" step="2.5"></div>
       <div class="modal-actions">
         <button class="btn btn-ghost" id="modal-ex-cancel">Cancelar</button>
         <button class="btn btn-primary" id="modal-ex-save">Salvar</button>
@@ -574,32 +472,25 @@
     </div>
   </div>
 
-  <!-- ══ CROPPER MODAL ══════════════════════════════════════ -->
+  <!-- Cropper -->
   <div id="cropper-overlay" class="cropper-overlay d-none">
     <div class="cropper-title"><i class="bi bi-crop"></i> Ajustar enquadramento</div>
-    <div class="cropper-viewport" id="cropper-viewport">
-      <canvas id="cropper-canvas"></canvas>
-    </div>
+    <div class="cropper-viewport" id="cropper-viewport"><canvas id="cropper-canvas"></canvas></div>
     <div class="cropper-controls">
       <i class="bi bi-zoom-out"></i>
-      <input type="range" class="cropper-slider" id="cropper-zoom"
-             min="0.1" max="3" step="0.01" value="1">
+      <input type="range" class="cropper-slider" id="cropper-zoom" min="0.1" max="3" step="0.01" value="1">
       <i class="bi bi-zoom-in"></i>
     </div>
     <div style="font-size:0.75rem;color:var(--white-muted);">Arraste para reposicionar · Deslize para zoom</div>
     <div class="cropper-actions">
       <button class="btn btn-ghost" id="cropper-cancelar">Cancelar</button>
-      <button class="btn btn-primary" id="cropper-confirmar">
-        <i class="bi bi-check-lg"></i> Confirmar
-      </button>
+      <button class="btn btn-primary" id="cropper-confirmar"><i class="bi bi-check-lg"></i> Confirmar</button>
     </div>
   </div>
 
-  <!-- ══ LIGHTBOX ════════════════════════════════════════════ -->
+  <!-- Lightbox -->
   <div id="lightbox-overlay" class="lightbox-overlay d-none" onclick="fecharLightbox()">
-    <button class="lightbox-close" onclick="fecharLightbox()">
-      <i class="bi bi-x"></i>
-    </button>
+    <button class="lightbox-close" onclick="fecharLightbox()"><i class="bi bi-x"></i></button>
     <img id="lightbox-img" src="" alt="">
     <div class="lightbox-nome" id="lightbox-nome"></div>
   </div>
@@ -609,204 +500,38 @@
     import { DB }                                    from "./js/data.js";
     import { Toast, Fmt, renderNavbar, confirmAction } from "./js/app.js";
 
-    // ════════════════════════════════════════════════════════════
-    // ANAMNESE — contador de caracteres + atalhos de preenchimento
-    // ════════════════════════════════════════════════════════════
-    const anamneseTA = document.getElementById("a-anamnese");
-    const anamneseCount = document.getElementById("anamnese-count");
+    // ════════════════════════════════════════════════════════
+    // CROPPER
+    // ════════════════════════════════════════════════════════
+    let _cropImg=null,_cropScale=1,_cropOffX=0,_cropOffY=0;
+    let _cropDragging=false,_cropLastX=0,_cropLastY=0,_cropResolve=null,_lastPinchDist=null;
+    const SIZE=400;
+    const cropOverlay=document.getElementById("cropper-overlay");
+    const cropCanvas=document.getElementById("cropper-canvas");
+    const cropViewport=document.getElementById("cropper-viewport");
+    const cropZoom=document.getElementById("cropper-zoom");
+    const ctx=cropCanvas.getContext("2d");
+    cropCanvas.width=SIZE;cropCanvas.height=SIZE;
+    function _drawCrop(){if(!_cropImg)return;ctx.clearRect(0,0,SIZE,SIZE);ctx.save();ctx.translate(_cropOffX,_cropOffY);ctx.scale(_cropScale,_cropScale);ctx.drawImage(_cropImg,0,0);ctx.restore();}
+    function _fitInitial(){const vw=cropViewport.clientWidth;const fit=Math.max(vw/_cropImg.naturalWidth,vw/_cropImg.naturalHeight);_cropScale=fit;cropZoom.min=(fit*0.5).toFixed(3);cropZoom.max=(fit*4).toFixed(3);cropZoom.step=(fit*0.01).toFixed(4);cropZoom.value=fit;_cropOffX=(SIZE-_cropImg.naturalWidth*fit)/2;_cropOffY=(SIZE-_cropImg.naturalHeight*fit)/2;}
+    function _scaleCropCanvas(){const ratio=cropViewport.clientWidth/SIZE;cropCanvas.style.width=SIZE*ratio+"px";cropCanvas.style.height=SIZE*ratio+"px";cropCanvas.style.left=cropCanvas.style.top="0";}
+    function abrirCropper(file){return new Promise(resolve=>{_cropResolve=resolve;const reader=new FileReader();reader.onload=e=>{_cropImg=new Image();_cropImg.onload=()=>{cropOverlay.classList.remove("d-none");_scaleCropCanvas();_fitInitial();_drawCrop();};_cropImg.src=e.target.result;};reader.readAsDataURL(file);});}
+    cropZoom.addEventListener("input",()=>{const novo=parseFloat(cropZoom.value),cx=SIZE/2,cy=SIZE/2;_cropOffX=cx-(cx-_cropOffX)*(novo/_cropScale);_cropOffY=cy-(cy-_cropOffY)*(novo/_cropScale);_cropScale=novo;_drawCrop();});
+    cropViewport.addEventListener("wheel",e=>{e.preventDefault();const novo=Math.min(Math.max(+cropZoom.min,_cropScale+(e.deltaY>0?-0.05:0.05)*_cropScale),+cropZoom.max);const ratio=cropViewport.clientWidth/SIZE;_cropOffX=e.offsetX/ratio-(e.offsetX/ratio-_cropOffX)*(novo/_cropScale);_cropOffY=e.offsetY/ratio-(e.offsetY/ratio-_cropOffY)*(novo/_cropScale);_cropScale=novo;cropZoom.value=novo;_drawCrop();},{passive:false});
+    cropViewport.addEventListener("mousedown",e=>{_cropDragging=true;_cropLastX=e.clientX;_cropLastY=e.clientY;});
+    window.addEventListener("mousemove",e=>{if(!_cropDragging)return;const r=cropViewport.clientWidth/SIZE;_cropOffX+=(e.clientX-_cropLastX)/r;_cropOffY+=(e.clientY-_cropLastY)/r;_cropLastX=e.clientX;_cropLastY=e.clientY;_drawCrop();});
+    window.addEventListener("mouseup",()=>{_cropDragging=false;});
+    cropViewport.addEventListener("touchstart",e=>{if(e.touches.length===1){_cropDragging=true;_cropLastX=e.touches[0].clientX;_cropLastY=e.touches[0].clientY;}},{passive:true});
+    cropViewport.addEventListener("touchmove",e=>{if(e.touches.length===2){e.preventDefault();const dist=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(_lastPinchDist){const novo=Math.min(Math.max(+cropZoom.min,_cropScale*(dist/_lastPinchDist)),+cropZoom.max);const cx=(e.touches[0].clientX+e.touches[1].clientX)/2,cy=(e.touches[0].clientY+e.touches[1].clientY)/2,ratio=cropViewport.clientWidth/SIZE;_cropOffX=cx/ratio-(cx/ratio-_cropOffX)*(novo/_cropScale);_cropOffY=cy/ratio-(cy/ratio-_cropOffY)*(novo/_cropScale);_cropScale=novo;cropZoom.value=novo;_drawCrop();}_lastPinchDist=dist;return;}if(!_cropDragging||e.touches.length!==1)return;e.preventDefault();const r=cropViewport.clientWidth/SIZE;_cropOffX+=(e.touches[0].clientX-_cropLastX)/r;_cropOffY+=(e.touches[0].clientY-_cropLastY)/r;_cropLastX=e.touches[0].clientX;_cropLastY=e.touches[0].clientY;_drawCrop();},{passive:false});
+    cropViewport.addEventListener("touchend",()=>{_cropDragging=false;_lastPinchDist=null;});
+    document.getElementById("cropper-confirmar").addEventListener("click",()=>{const dataURL=cropCanvas.toDataURL("image/jpeg",0.88);cropOverlay.classList.add("d-none");if(_cropResolve){_cropResolve(dataURL);_cropResolve=null;}});
+    document.getElementById("cropper-cancelar").addEventListener("click",()=>{cropOverlay.classList.add("d-none");if(_cropResolve){_cropResolve(null);_cropResolve=null;}});
 
-    anamneseTA.addEventListener("input", () => {
-      anamneseCount.textContent = anamneseTA.value.length;
-    });
-
-    document.querySelectorAll(".anamnese-chip").forEach(chip => {
-      chip.addEventListener("click", () => {
-        const texto = chip.dataset.texto;
-        const atual = anamneseTA.value.trim();
-        // Adiciona com separador se já houver conteúdo
-        anamneseTA.value = atual
-          ? atual + (atual.endsWith(".") ? " " : ". ") + texto
-          : texto;
-        anamneseCount.textContent = anamneseTA.value.length;
-        // Feedback visual breve
-        chip.classList.add("inserindo");
-        setTimeout(() => chip.classList.remove("inserindo"), 400);
-        anamneseTA.focus();
-      });
-    });
-
-    // ════════════════════════════════════════════════════════════
-    // CROPPER — ajuste de enquadramento da foto
-    // ════════════════════════════════════════════════════════════
-    let _cropSrc      = null;
-    let _cropImg      = null;
-    let _cropScale    = 1;
-    let _cropOffX     = 0;
-    let _cropOffY     = 0;
-    let _cropDragging = false;
-    let _cropLastX    = 0;
-    let _cropLastY    = 0;
-    let _cropResolve  = null;
-    const SIZE        = 400;
-
-    const cropOverlay  = document.getElementById("cropper-overlay");
-    const cropCanvas   = document.getElementById("cropper-canvas");
-    const cropViewport = document.getElementById("cropper-viewport");
-    const cropZoom     = document.getElementById("cropper-zoom");
-    const ctx          = cropCanvas.getContext("2d");
-
-    cropCanvas.width  = SIZE;
-    cropCanvas.height = SIZE;
-
-    function _drawCrop() {
-      if (!_cropImg) return;
-      ctx.clearRect(0, 0, SIZE, SIZE);
-      ctx.save();
-      ctx.translate(_cropOffX, _cropOffY);
-      ctx.scale(_cropScale, _cropScale);
-      ctx.drawImage(_cropImg, 0, 0);
-      ctx.restore();
-    }
-
-    function _fitInitial() {
-      const vw  = cropViewport.clientWidth;
-      const ih  = _cropImg.naturalHeight;
-      const iw  = _cropImg.naturalWidth;
-      const fit = Math.max(vw / iw, vw / ih);
-      _cropScale = fit;
-      cropZoom.min   = (fit * 0.5).toFixed(3);
-      cropZoom.max   = (fit * 4).toFixed(3);
-      cropZoom.step  = (fit * 0.01).toFixed(4);
-      cropZoom.value = fit;
-      _cropOffX = (SIZE - iw * fit) / 2;
-      _cropOffY = (SIZE - ih * fit) / 2;
-    }
-
-    function _scaleCropCanvas() {
-      const vw = cropViewport.clientWidth;
-      const ratio = vw / SIZE;
-      cropCanvas.style.width  = SIZE * ratio + "px";
-      cropCanvas.style.height = SIZE * ratio + "px";
-      cropCanvas.style.left   = "0";
-      cropCanvas.style.top    = "0";
-    }
-
-    function abrirCropper(file) {
-      return new Promise((resolve) => {
-        _cropResolve = resolve;
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          _cropImg = new Image();
-          _cropImg.onload = () => {
-            cropOverlay.classList.remove("d-none");
-            _scaleCropCanvas();
-            _fitInitial();
-            _drawCrop();
-          };
-          _cropImg.src = e.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    cropZoom.addEventListener("input", () => {
-      const novo   = parseFloat(cropZoom.value);
-      const cx     = SIZE / 2;
-      const cy     = SIZE / 2;
-      _cropOffX    = cx - (cx - _cropOffX) * (novo / _cropScale);
-      _cropOffY    = cy - (cy - _cropOffY) * (novo / _cropScale);
-      _cropScale   = novo;
-      _drawCrop();
-    });
-
-    cropViewport.addEventListener("wheel", (e) => {
-      e.preventDefault();
-      const delta  = e.deltaY > 0 ? -0.05 : 0.05;
-      const novo   = Math.min(Math.max(parseFloat(cropZoom.min), _cropScale + delta * _cropScale), parseFloat(cropZoom.max));
-      const ratio  = cropViewport.clientWidth / SIZE;
-      const mx     = e.offsetX / ratio;
-      const my     = e.offsetY / ratio;
-      _cropOffX    = mx - (mx - _cropOffX) * (novo / _cropScale);
-      _cropOffY    = my - (my - _cropOffY) * (novo / _cropScale);
-      _cropScale   = novo;
-      cropZoom.value = novo;
-      _drawCrop();
-    }, { passive: false });
-
-    cropViewport.addEventListener("mousedown", (e) => {
-      _cropDragging = true; _cropLastX = e.clientX; _cropLastY = e.clientY;
-    });
-    window.addEventListener("mousemove", (e) => {
-      if (!_cropDragging) return;
-      const ratio = cropViewport.clientWidth / SIZE;
-      _cropOffX += (e.clientX - _cropLastX) / ratio;
-      _cropOffY += (e.clientY - _cropLastY) / ratio;
-      _cropLastX = e.clientX; _cropLastY = e.clientY;
-      _drawCrop();
-    });
-    window.addEventListener("mouseup", () => { _cropDragging = false; });
-
-    cropViewport.addEventListener("touchstart", (e) => {
-      if (e.touches.length === 1) {
-        _cropDragging = true;
-        _cropLastX = e.touches[0].clientX;
-        _cropLastY = e.touches[0].clientY;
-      }
-    }, { passive: true });
-    cropViewport.addEventListener("touchmove", (e) => {
-      if (!_cropDragging || e.touches.length !== 1) return;
-      e.preventDefault();
-      const ratio = cropViewport.clientWidth / SIZE;
-      _cropOffX += (e.touches[0].clientX - _cropLastX) / ratio;
-      _cropOffY += (e.touches[0].clientY - _cropLastY) / ratio;
-      _cropLastX = e.touches[0].clientX;
-      _cropLastY = e.touches[0].clientY;
-      _drawCrop();
-    }, { passive: false });
-    cropViewport.addEventListener("touchend", () => { _cropDragging = false; });
-
-    let _lastPinchDist = null;
-    cropViewport.addEventListener("touchstart", (e) => {
-      if (e.touches.length === 2) _lastPinchDist = null;
-    }, { passive: true });
-    cropViewport.addEventListener("touchmove", (e) => {
-      if (e.touches.length !== 2) return;
-      e.preventDefault();
-      const dx   = e.touches[0].clientX - e.touches[1].clientX;
-      const dy   = e.touches[0].clientY - e.touches[1].clientY;
-      const dist = Math.hypot(dx, dy);
-      if (_lastPinchDist) {
-        const delta = dist / _lastPinchDist;
-        const novo  = Math.min(Math.max(parseFloat(cropZoom.min), _cropScale * delta), parseFloat(cropZoom.max));
-        const cx    = (e.touches[0].clientX + e.touches[1].clientX) / 2;
-        const cy    = (e.touches[0].clientY + e.touches[1].clientY) / 2;
-        const ratio = cropViewport.clientWidth / SIZE;
-        const mx    = cx / ratio; const my = cy / ratio;
-        _cropOffX   = mx - (mx - _cropOffX) * (novo / _cropScale);
-        _cropOffY   = my - (my - _cropOffY) * (novo / _cropScale);
-        _cropScale  = novo;
-        cropZoom.value = novo;
-        _drawCrop();
-      }
-      _lastPinchDist = dist;
-    }, { passive: false });
-
-    document.getElementById("cropper-confirmar").addEventListener("click", () => {
-      const dataURL = cropCanvas.toDataURL("image/jpeg", 0.88);
-      cropOverlay.classList.add("d-none");
-      if (_cropResolve) { _cropResolve(dataURL); _cropResolve = null; }
-    });
-
-    document.getElementById("cropper-cancelar").addEventListener("click", () => {
-      cropOverlay.classList.add("d-none");
-      if (_cropResolve) { _cropResolve(null); _cropResolve = null; }
-    });
-
-    // ════════════════════════════════════════════════════════════
+    // ════════════════════════════════════════════════════════
     // LIGHTBOX
-    // ════════════════════════════════════════════════════════════
+    // ════════════════════════════════════════════════════════
     window.abrirLightbox = (src, nome) => {
-      document.getElementById("lightbox-img").src   = src;
+      document.getElementById("lightbox-img").src          = src;
       document.getElementById("lightbox-nome").textContent = nome;
       document.getElementById("lightbox-overlay").classList.remove("d-none");
       document.body.style.overflow = "hidden";
@@ -815,20 +540,30 @@
       document.getElementById("lightbox-overlay").classList.add("d-none");
       document.body.style.overflow = "";
     };
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") fecharLightbox();
-    });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") fecharLightbox(); });
 
-    // ── Proteção de rota ──────────────────────────────────────
+    // ════════════════════════════════════════════════════════
+    // AUTH + MODO VIEWER
+    // ════════════════════════════════════════════════════════
     const session = await initAuth();
     if (!session) { window.location.href = "index.html"; }
+
     renderNavbar(document.getElementById("navbar-root"));
 
-    if (session.role === "admin") {
+    // Detecta viewer e aplica classe no body
+    const isEditor = session.role === "editor" || session.role === "admin";
+    if (!isEditor) {
+      document.body.classList.add("viewer-mode");
+    }
+
+    // Aba Usuários só para editor
+    if (isEditor) {
       document.querySelectorAll(".admin-only").forEach(el => el.classList.remove("d-none"));
     }
 
-    // ── Tabs ──────────────────────────────────────────────────
+    // ════════════════════════════════════════════════════════
+    // TABS
+    // ════════════════════════════════════════════════════════
     const tabBtns   = document.querySelectorAll(".tab-btn");
     const tabPanels = document.querySelectorAll(".tab-panel");
     tabBtns.forEach(btn => {
@@ -844,18 +579,35 @@
       });
     });
 
-    // ── Upload de foto → abre cropper ────────────────────────
-    let _fotoBase64Final = null;
+    // ════════════════════════════════════════════════════════
+    // ANAMNESE — contador + atalhos
+    // ════════════════════════════════════════════════════════
+    const anamTA    = document.getElementById("a-anamnese");
+    const anamCount = document.getElementById("anamnese-count");
+    anamTA.addEventListener("input", () => { anamCount.textContent = anamTA.value.length; });
+    document.querySelectorAll(".anamnese-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        if (!isEditor) return;
+        const atual = anamTA.value.trim();
+        anamTA.value = atual
+          ? atual + (atual.endsWith(".") ? " " : ". ") + chip.dataset.texto
+          : chip.dataset.texto;
+        anamCount.textContent = anamTA.value.length;
+        anamTA.focus();
+      });
+    });
 
+    // ════════════════════════════════════════════════════════
+    // FOTO
+    // ════════════════════════════════════════════════════════
+    let _fotoBase64Final = null;
     document.getElementById("a-foto").addEventListener("change", async () => {
+      if (!isEditor) return;
       const file = document.getElementById("a-foto").files[0];
       if (!file) return;
-
       const result = await abrirCropper(file);
       document.getElementById("a-foto").value = "";
-
       if (!result) return;
-
       _fotoBase64Final = result;
       document.getElementById("preview-foto").innerHTML = `
         <div class="foto-preview-wrap">
@@ -874,38 +626,33 @@
         </div>`;
     });
 
-    // ════════════════════════════════════════════════════════════
-    // TAB 0 — CADASTRO DE ALUNO
-    // ════════════════════════════════════════════════════════════
-    document.getElementById("btn-salvar-aluno").addEventListener("click", async () => {
+    // ════════════════════════════════════════════════════════
+    // TAB 0 — SALVAR ALUNO
+    // ════════════════════════════════════════════════════════
+    document.getElementById("btn-salvar-aluno")?.addEventListener("click", async () => {
+      if (!isEditor) return;
       const nome = document.getElementById("a-nome").value.trim();
       if (!nome) { Toast.error("Nome é obrigatório"); return; }
-
       const btn = document.getElementById("btn-salvar-aluno");
       btn.disabled = true; btn.textContent = "Salvando…";
-
       try {
-        const alunoData = {
+        await DB.saveAluno({
           nome,
           anamnese: document.getElementById("a-anamnese").value.trim(),
           idade:    parseInt(document.getElementById("a-idade").value)  || 0,
           peso:     parseFloat(document.getElementById("a-peso").value) || 0,
           horario:  document.getElementById("a-horario").value,
           foto:     _fotoBase64Final || "",
-        };
-        await DB.saveAluno(alunoData, null);
-
-        // Reset form
-        document.getElementById("a-nome").value      = "";
-        document.getElementById("a-anamnese").value  = "";
-        document.getElementById("a-foto").value      = "";
-        document.getElementById("a-idade").value     = "";
-        document.getElementById("a-peso").value      = "";
-        document.getElementById("a-horario").value   = "18:00";
+        }, null);
+        document.getElementById("a-nome").value     = "";
+        document.getElementById("a-anamnese").value = "";
+        document.getElementById("a-foto").value     = "";
+        document.getElementById("a-idade").value    = "";
+        document.getElementById("a-peso").value     = "";
+        document.getElementById("a-horario").value  = "18:00";
         document.getElementById("preview-foto").innerHTML = "";
         document.getElementById("anamnese-count").textContent = "0";
         _fotoBase64Final = null;
-
         Toast.success("Aluno cadastrado!");
         setTimeout(() => tabBtns[2].click(), 800);
       } catch(e) {
@@ -915,14 +662,11 @@
       }
     });
 
-    // ════════════════════════════════════════════════════════════
+    // ════════════════════════════════════════════════════════
     // TAB 1 — MONTAR TREINO
-    // ════════════════════════════════════════════════════════════
-    let diasSelecionados = [];
-    let catSelecionada   = null;
-    let exercicios       = [];
-    let editIndex        = null;
-    let alunoAtual       = null;
+    // ════════════════════════════════════════════════════════
+    let diasSelecionados = [], catSelecionada = null, exercicios = [];
+    let editIndex = null, _treinoEditandoId = null;
 
     async function inicializarAbaMontar() {
       await popularSelectAluno();
@@ -945,12 +689,13 @@
       if (!alunoId) {
         document.getElementById("treinos-existentes-wrap").style.display = "none";
         document.getElementById("btn-novo-treino-wrap").style.display    = "none";
-        esconderFormNovo();
-        return;
+        esconderFormNovo(); return;
       }
-      alunoAtual = await DB.getAluno(alunoId);
       await renderTreinosExistentes(alunoId);
-      document.getElementById("btn-novo-treino-wrap").style.display = "block";
+      // Botão novo treino só para editor
+      if (isEditor) {
+        document.getElementById("btn-novo-treino-wrap").style.display = "block";
+      }
       esconderFormNovo();
     });
 
@@ -958,15 +703,10 @@
       const wrap   = document.getElementById("treinos-existentes-wrap");
       const lista  = document.getElementById("treinos-existentes-lista");
       const treinos = await DB.getTreinosByAluno(alunoId);
-
-      if (treinos.length === 0) {
-        wrap.style.display = "none";
-        return;
-      }
+      if (treinos.length === 0) { wrap.style.display = "none"; return; }
 
       const ordemDias = ["Segunda","Terca","Quarta","Quinta","Sexta","Sabado","Domingo"];
       treinos.sort((a, b) => ordemDias.indexOf(a.dia) - ordemDias.indexOf(b.dia));
-
       const nomeDia = { Segunda:"Segunda",Terca:"Terça",Quarta:"Quarta",Quinta:"Quinta",
                         Sexta:"Sexta",Sabado:"Sábado",Domingo:"Domingo" };
 
@@ -975,18 +715,22 @@
           <div class="treino-existente-info">
             <div class="treino-existente-nome">${t.nome}</div>
             <div class="treino-existente-meta">
-              <span class="badge-dia">${nomeDia[t.dia] || t.dia}</span>
+              <span class="badge-dia">${nomeDia[t.dia]||t.dia}</span>
               <span class="badge-cat ${t.categoria}">${t.categoria}</span>
-              ${t.exercicios?.length || 0} exercício(s)
+              ${t.exercicios?.length||0} exercício(s)
             </div>
           </div>
           <div class="treino-existente-actions">
-            <button class="btn btn-secondary btn-sm" onclick="editarTreino('${t.id}')">
-              <i class="bi bi-pencil"></i>
-            </button>
-            <button class="btn btn-danger btn-sm" onclick="removerTreino('${t.id}','${t.nome.replace(/'/g,"\\'")}')">
-              <i class="bi bi-trash"></i>
-            </button>
+            ${isEditor ? `
+              <button class="btn btn-secondary btn-sm" onclick="editarTreino('${t.id}')">
+                <i class="bi bi-pencil"></i>
+              </button>
+              <button class="btn btn-danger btn-sm" onclick="removerTreino('${t.id}','${t.nome.replace(/'/g,"\\'")}')">
+                <i class="bi bi-trash"></i>
+              </button>` : `
+              <span style="font-size:0.75rem;color:var(--white-faint);">
+                <i class="bi bi-eye"></i> somente leitura
+              </span>`}
           </div>
         </div>`).join("");
 
@@ -995,52 +739,41 @@
 
     document.querySelectorAll(".dia-chip").forEach(chip => {
       chip.addEventListener("click", () => {
+        if (!isEditor) return;
         const dia = chip.dataset.dia;
         if (diasSelecionados.includes(dia)) {
           diasSelecionados = diasSelecionados.filter(d => d !== dia);
           chip.classList.remove("active");
         } else {
-          diasSelecionados.push(dia);
-          chip.classList.add("active");
+          diasSelecionados.push(dia); chip.classList.add("active");
         }
       });
     });
 
     document.querySelectorAll(".cat-btn").forEach(btn => {
       btn.addEventListener("click", () => {
+        if (!isEditor) return;
         catSelecionada = btn.dataset.cat;
         document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
       });
     });
 
-    document.getElementById("btn-novo-treino").addEventListener("click", () => {
-      mostrarFormNovo();
-    });
-
-    document.getElementById("btn-cancelar-treino").addEventListener("click", () => {
-      esconderFormNovo();
-    });
+    document.getElementById("btn-novo-treino").addEventListener("click", () => mostrarFormNovo());
+    document.getElementById("btn-cancelar-treino").addEventListener("click", () => esconderFormNovo());
 
     function mostrarFormNovo(treino = null) {
       if (treino) {
         document.getElementById("t-nome").value = treino.nome;
-        diasSelecionados = [treino.dia];
-        catSelecionada   = treino.categoria;
-        exercicios       = treino.exercicios ? treino.exercicios.map(e => ({...e})) : [];
-        document.querySelectorAll(".dia-chip").forEach(c => {
-          c.classList.toggle("active", c.dataset.dia === treino.dia);
-        });
-        document.querySelectorAll(".cat-btn").forEach(b => {
-          b.classList.toggle("active", b.dataset.cat === treino.categoria);
-        });
+        diasSelecionados = [treino.dia]; catSelecionada = treino.categoria;
+        exercicios = treino.exercicios ? treino.exercicios.map(e=>({...e})) : [];
+        document.querySelectorAll(".dia-chip").forEach(c => c.classList.toggle("active", c.dataset.dia===treino.dia));
+        document.querySelectorAll(".cat-btn").forEach(b  => b.classList.toggle("active", b.dataset.cat===treino.categoria));
       } else {
         document.getElementById("t-nome").value = "";
-        diasSelecionados = [];
-        catSelecionada   = null;
-        exercicios       = [];
+        diasSelecionados = []; catSelecionada = null; exercicios = [];
         document.querySelectorAll(".dia-chip").forEach(c => c.classList.remove("active"));
-        document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".cat-btn").forEach(b  => b.classList.remove("active"));
       }
       renderExercicioEditor();
       document.getElementById("form-novo-treino").style.display    = "block";
@@ -1049,22 +782,21 @@
 
     function esconderFormNovo() {
       document.getElementById("form-novo-treino").style.display    = "none";
-      document.getElementById("btn-novo-treino-wrap").style.display =
-        document.getElementById("t-aluno").value ? "block" : "none";
+      const wrap = document.getElementById("btn-novo-treino-wrap");
+      wrap.style.display = (isEditor && document.getElementById("t-aluno").value) ? "block" : "none";
       _treinoEditandoId = null;
     }
 
-    let _treinoEditandoId = null;
-
     window.editarTreino = async (treinoId) => {
+      if (!isEditor) return;
       const treinos = await DB.getTreinosByAluno(document.getElementById("t-aluno").value);
       const t = treinos.find(x => x.id === treinoId);
       if (!t) return;
-      _treinoEditandoId = treinoId;
-      mostrarFormNovo(t);
+      _treinoEditandoId = treinoId; mostrarFormNovo(t);
     };
 
     window.removerTreino = (treinoId, nome) => {
+      if (!isEditor) return;
       confirmAction(`Remover o treino <strong>${nome}</strong>?`, async () => {
         await DB.deleteTreino(treinoId);
         await renderTreinosExistentes(document.getElementById("t-aluno").value);
@@ -1073,48 +805,30 @@
     };
 
     document.getElementById("btn-salvar-treino").addEventListener("click", async () => {
+      if (!isEditor) return;
       const alunoId = document.getElementById("t-aluno").value;
       const nome    = document.getElementById("t-nome").value.trim();
-
-      if (!alunoId)                    { Toast.error("Selecione um aluno"); return; }
+      if (!alunoId)                      { Toast.error("Selecione um aluno"); return; }
       if (diasSelecionados.length === 0) { Toast.error("Selecione ao menos um dia"); return; }
-      if (!catSelecionada)             { Toast.error("Selecione a categoria"); return; }
-      if (!nome)                       { Toast.error("Nome do treino é obrigatório"); return; }
-      if (exercicios.length === 0)     { Toast.error("Adicione ao menos 1 exercício"); return; }
-
+      if (!catSelecionada)               { Toast.error("Selecione a categoria"); return; }
+      if (!nome)                         { Toast.error("Nome do treino é obrigatório"); return; }
+      if (exercicios.length === 0)       { Toast.error("Adicione ao menos 1 exercício"); return; }
       const btn = document.getElementById("btn-salvar-treino");
       btn.disabled = true; btn.textContent = "Salvando…";
-
       try {
         if (_treinoEditandoId) {
-          await DB.saveTreino({
-            id: _treinoEditandoId,
-            alunoId,
-            dia:       diasSelecionados[0],
-            categoria: catSelecionada,
-            nome,
-            exercicios: exercicios.map(e => ({...e})),
-          });
+          await DB.saveTreino({ id: _treinoEditandoId, alunoId, dia: diasSelecionados[0],
+            categoria: catSelecionada, nome, exercicios: exercicios.map(e=>({...e})) });
           Toast.success("Treino atualizado!");
         } else {
-          let erros = 0;
           for (const dia of diasSelecionados) {
             const existente = await DB.getTreinoByDiaCategoria(alunoId, dia, catSelecionada);
-            if (existente) {
-              Toast.error(`Já existe um treino ${catSelecionada} na ${dia}. Edite o existente.`);
-              erros++;
-              continue;
-            }
-            await DB.saveTreino({
-              alunoId, dia,
-              categoria: catSelecionada,
-              nome,
-              exercicios: exercicios.map(e => ({...e})),
-            });
+            if (existente) { Toast.error(`Já existe um treino ${catSelecionada} na ${dia}.`); continue; }
+            await DB.saveTreino({ alunoId, dia, categoria: catSelecionada, nome,
+              exercicios: exercicios.map(e=>({...e})) });
           }
-          if (erros === 0) Toast.success("Treino(s) salvo(s) com sucesso!");
+          Toast.success("Treino(s) salvo(s)!");
         }
-
         esconderFormNovo();
         await renderTreinosExistentes(alunoId);
       } catch(e) {
@@ -1124,9 +838,7 @@
       }
     });
 
-    // ════════════════════════════════════════════════════════════
-    // EDITOR DE EXERCÍCIOS
-    // ════════════════════════════════════════════════════════════
+    // ── Editor de exercícios ─────────────────────────────────
     function renderExercicioEditor() {
       const cont = document.getElementById("exercicio-list-editor");
       if (exercicios.length === 0) {
@@ -1149,9 +861,9 @@
         </div>`).join("");
     }
 
-    window.removeExercicio = (i) => { exercicios.splice(i, 1); renderExercicioEditor(); };
-
-    window.editExercicio = (i) => {
+    window.removeExercicio = (i) => { if(!isEditor)return; exercicios.splice(i,1); renderExercicioEditor(); };
+    window.editExercicio   = (i) => {
+      if (!isEditor) return;
       editIndex = i;
       const ex = exercicios[i];
       document.getElementById("m-ex-nome").value   = ex.nome;
@@ -1162,6 +874,7 @@
     };
 
     document.getElementById("btn-add-ex").addEventListener("click", () => {
+      if (!isEditor) return;
       editIndex = null;
       document.getElementById("m-ex-nome").value   = "";
       document.getElementById("m-ex-series").value = 3;
@@ -1175,42 +888,33 @@
       document.getElementById("modal-exercicio").classList.add("d-none");
 
     document.getElementById("modal-ex-save").addEventListener("click", () => {
+      if (!isEditor) return;
       const nome   = document.getElementById("m-ex-nome").value.trim();
       const series = parseInt(document.getElementById("m-ex-series").value)  || 3;
       const reps   = parseInt(document.getElementById("m-ex-reps").value)    || 12;
       const carga  = parseFloat(document.getElementById("m-ex-carga").value) || 0;
       if (!nome) { Toast.error("Nome obrigatório"); return; }
-      if (editIndex === null) {
-        exercicios.push({ nome, series, reps, carga });
-      } else {
-        exercicios[editIndex] = { nome, series, reps, carga };
-        editIndex = null;
-      }
+      if (editIndex === null) { exercicios.push({ nome, series, reps, carga }); }
+      else { exercicios[editIndex] = { nome, series, reps, carga }; editIndex = null; }
       document.getElementById("modal-exercicio").classList.add("d-none");
       renderExercicioEditor();
     });
 
-    // ════════════════════════════════════════════════════════════
+    // ════════════════════════════════════════════════════════
     // TAB 2 — LISTA DE ALUNOS
-    // ════════════════════════════════════════════════════════════
+    // ════════════════════════════════════════════════════════
     async function renderListaAlunos(filter = "") {
       const cont = document.getElementById("lista-alunos");
       cont.innerHTML = "<p style='color:var(--white-faint);'>Carregando…</p>";
       let alunos = await DB.getAlunos();
       if (filter) alunos = alunos.filter(a => a.nome.toLowerCase().includes(filter.toLowerCase()));
       alunos.sort((a, b) => a.nome.localeCompare(b.nome));
-
       if (alunos.length === 0) {
-        cont.innerHTML = `<div class="empty-state"><p>Nenhum aluno encontrado.</p></div>`;
-        return;
+        cont.innerHTML = `<div class="empty-state"><p>Nenhum aluno encontrado.</p></div>`; return;
       }
-
-      const treinos = await DB.getTreinos();
+      const treinos   = await DB.getTreinos();
       const treinoMap = {};
-      treinos.forEach(t => {
-        if (!treinoMap[t.alunoId]) treinoMap[t.alunoId] = 0;
-        treinoMap[t.alunoId]++;
-      });
+      treinos.forEach(t => { treinoMap[t.alunoId] = (treinoMap[t.alunoId]||0) + 1; });
 
       cont.innerHTML = alunos.map(a => {
         const initials   = Fmt.initials(a.nome);
@@ -1218,16 +922,18 @@
         return `
           <div class="admin-list-item">
             <div class="item-info">
-              <div class="student-avatar" style="width:40px;height:40px;${a.foto ? 'cursor:zoom-in;' : ''}"
-                   onclick="${a.foto ? `abrirLightbox(this.querySelector('img').src,'${a.nome.replace(/'/g,"\\'")}')` : ''}">
+              <div class="student-avatar" style="width:40px;height:40px;${a.foto?'cursor:zoom-in;':''}"
+                   onclick="${a.foto?`abrirLightbox(this.querySelector('img').src,'${a.nome.replace(/'/g,"\\'")}')`:''}" >
                 ${a.foto
-                  ? `<img src="${a.foto}" alt="${a.nome}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;transition:transform .15s;" onerror="this.parentElement.textContent='${initials}'">`
+                  ? `<img src="${a.foto}" alt="${a.nome}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
+                          onerror="this.parentElement.textContent='${initials}'">`
                   : initials}
               </div>
               <div>
                 <div class="item-name">${a.nome}</div>
                 <div class="item-meta">${a.horario||'—'} · ${Fmt.idade(a.idade)} · ${Fmt.peso(a.peso)}</div>
-                ${a.anamnese ? `<div class="item-meta" style="margin-top:3px;font-style:italic;max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${a.anamnese.replace(/"/g,'&quot;')}"><i class="bi bi-clipboard-pulse" style="color:var(--red);font-size:0.7rem;margin-right:3px;"></i>${a.anamnese}</div>` : ''}
+                ${a.anamnese?`<div class="item-meta" style="margin-top:3px;font-style:italic;max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${a.anamnese.replace(/"/g,'&quot;')}">
+                  <i class="bi bi-clipboard-pulse" style="color:var(--red);font-size:0.7rem;margin-right:3px;"></i>${a.anamnese}</div>`:''}
               </div>
             </div>
             <div class="item-actions">
@@ -1235,7 +941,7 @@
                 ${qtdTreinos > 0 ? `✔ ${qtdTreinos} treino(s)` : 'Sem treino'}
               </span>
               <a href="aluno.html?id=${a.id}" class="btn btn-secondary btn-sm">Ver</a>
-              ${session.role==="admin"
+              ${isEditor
                 ? `<button class="btn btn-danger btn-sm" onclick="deletarAluno('${a.id}','${a.nome.replace(/'/g,"\\'")}')">✕</button>`
                 : ''}
             </div>
@@ -1244,6 +950,7 @@
     }
 
     window.deletarAluno = (id, nome) => {
+      if (!isEditor) return;
       confirmAction(`Remover <strong>${nome}</strong> e todos os treinos?`, async () => {
         await DB.deleteAluno(id);
         renderListaAlunos(document.getElementById("lista-search").value);
@@ -1251,19 +958,16 @@
       });
     };
 
-    document.getElementById("lista-search").addEventListener("input", e => {
-      renderListaAlunos(e.target.value);
-    });
+    document.getElementById("lista-search").addEventListener("input", e => renderListaAlunos(e.target.value));
 
-    // ════════════════════════════════════════════════════════════
-    // TAB 3 — USUÁRIOS (admin)
-    // ════════════════════════════════════════════════════════════
+    // ════════════════════════════════════════════════════════
+    // TAB 3 — USUÁRIOS
+    // ════════════════════════════════════════════════════════
     async function renderListaUsuarios() {
       const cont  = document.getElementById("lista-usuarios");
       const users = await getUsers();
       if (users.length === 0) {
-        cont.innerHTML = `<p style="color:var(--white-faint);font-size:0.85rem;">Nenhum perfil registrado.</p>`;
-        return;
+        cont.innerHTML = `<p style="color:var(--white-faint);font-size:0.85rem;">Nenhum perfil registrado.</p>`; return;
       }
       cont.innerHTML = users.map(u => `
         <div class="admin-list-item">
@@ -1273,7 +977,7 @@
             </div>
             <div>
               <div class="item-name">${u.name}</div>
-              <div class="item-meta" style="font-size:0.7rem;">${u.uid}</div>
+              <div class="item-meta" style="font-size:0.7rem;">${u.email || u.uid}</div>
             </div>
           </div>
           <div class="item-actions">
@@ -1286,6 +990,7 @@
     }
 
     window.removerUsuario = (uid, nome) => {
+      if (!isEditor) return;
       confirmAction(`Remover perfil de <strong>${nome}</strong>?`, async () => {
         await removeUserProfile(uid);
         renderListaUsuarios();
@@ -1294,7 +999,7 @@
     };
 
     document.getElementById("btn-add-usuario").addEventListener("click", async () => {
-      if (session.role !== "admin") { Toast.error("Apenas admins podem fazer isso"); return; }
+      if (!isEditor) { Toast.error("Sem permissão"); return; }
       const uid  = document.getElementById("u-uid").value.trim();
       const nome = document.getElementById("u-nome").value.trim();
       const role = document.getElementById("u-role").value;
