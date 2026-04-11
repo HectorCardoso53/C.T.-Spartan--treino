@@ -29,7 +29,7 @@ import {
   orderBy,
   serverTimestamp,
   Timestamp,
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 // ── Referência à subcoleção de relatos de um dia ─────────
 function relatosRef(alunoId, isoDate) {
