@@ -1,0 +1,22 @@
+{
+  "name": "C.T. Spartan",
+  "short_name": "Spartan",
+  "description": "Sistema de Gerenciamento de Treinos",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#e61919",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "img/spartan.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "img/spartan.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

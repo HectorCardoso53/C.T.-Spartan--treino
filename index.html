@@ -1,11 +1,24 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
+  <!-- PWA -->
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#e61919">
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <!-- iOS especificamente -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Spartan">
+  <link rel="apple-touch-icon" href="img/spartan.png">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="img/spartan.png">
   <title>C.T. Spartan — Login</title>
   <link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body class="login-page">
 
   <div class="login-box">
@@ -19,14 +32,12 @@
 
     <div class="form-group">
       <label for="email">E-mail</label>
-      <input type="email" id="email" placeholder="seu@email.com"
-             autocomplete="email" autocapitalize="none">
+      <input type="email" id="email" placeholder="seu@email.com" autocomplete="email" autocapitalize="none">
     </div>
 
     <div class="form-group">
       <label for="password">Senha</label>
-      <input type="password" id="password" placeholder="••••••••"
-             autocomplete="current-password">
+      <input type="password" id="password" placeholder="••••••••" autocomplete="current-password">
     </div>
 
     <button class="btn btn-primary btn-lg" id="btn-login">Entrar</button>
@@ -39,13 +50,13 @@
     const session = await initAuth();
     if (session) window.location.href = "dashboard.html";
 
-    const errEl  = document.getElementById("login-error");
+    const errEl = document.getElementById("login-error");
     const emailEl = document.getElementById("email");
-    const passEl  = document.getElementById("password");
-    const btnEl   = document.getElementById("btn-login");
+    const passEl = document.getElementById("password");
+    const btnEl = document.getElementById("btn-login");
 
     async function doLogin() {
-      const email    = emailEl.value.trim();
+      const email = emailEl.value.trim();
       const password = passEl.value;
 
       if (!email || !password) {
@@ -54,7 +65,7 @@
         return;
       }
 
-      btnEl.disabled    = true;
+      btnEl.disabled = true;
       btnEl.textContent = "Entrando…";
       errEl.classList.remove("show");
 
@@ -65,9 +76,9 @@
       } else {
         errEl.textContent = "E-mail ou senha inválidos.";
         errEl.classList.add("show");
-        passEl.value      = "";
+        passEl.value = "";
         passEl.focus();
-        btnEl.disabled    = false;
+        btnEl.disabled = false;
         btnEl.textContent = "Entrar";
       }
     }
@@ -77,4 +88,5 @@
     emailEl.addEventListener("keydown", e => { if (e.key === "Enter") passEl.focus(); });
   </script>
 </body>
+
 </html>

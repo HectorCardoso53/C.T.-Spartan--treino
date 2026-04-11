@@ -1,8 +1,20 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
+  <!-- PWA -->
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#e61919">
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <!-- iOS especificamente -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Spartan">
+  <link rel="apple-touch-icon" href="img/spartan.png">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="img/spartan.png">
   <title>C.T. Spartan — Aluno</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
@@ -13,33 +25,86 @@
       border: 1px solid var(--black-border);
       border-radius: 16px;
       padding: 20px;
-      display: flex; align-items: center; gap: 16px;
-      margin-bottom: 20px; flex-wrap: wrap;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
     }
+
     .aluno-avatar-lg {
-      width: 80px; height: 80px; border-radius: 50%;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
       background: var(--red);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.6rem; font-weight: 800; color: #fff;
-      flex-shrink: 0; overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+      overflow: hidden;
       border: 3px solid var(--black-border);
       transition: transform 0.18s, border-color 0.18s;
     }
-    .aluno-avatar-lg.tem-foto { cursor: zoom-in; border-color: var(--red); }
-    .aluno-avatar-lg.tem-foto:hover { transform: scale(1.06); border-color: #ff6060; }
-    .aluno-avatar-lg img { width: 100%; height: 100%; object-fit: cover; }
-    .aluno-perfil-info { flex: 1; min-width: 0; }
-    .aluno-perfil-nome { font-size: 1.2rem; font-weight: 700; color: var(--white); margin-bottom: 8px; }
-    .aluno-perfil-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .aluno-avatar-lg.tem-foto {
+      cursor: zoom-in;
+      border-color: var(--red);
+    }
+
+    .aluno-avatar-lg.tem-foto:hover {
+      transform: scale(1.06);
+      border-color: #ff6060;
+    }
+
+    .aluno-avatar-lg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .aluno-perfil-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .aluno-perfil-nome {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .aluno-perfil-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
     .aluno-meta-pill {
-      display: flex; align-items: center; gap: 5px;
-      font-size: 0.77rem; color: var(--white-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.77rem;
+      color: var(--white-muted);
       background: var(--black-elevated);
       border: 1px solid var(--black-border);
-      border-radius: 20px; padding: 4px 10px;
+      border-radius: 20px;
+      padding: 4px 10px;
     }
-    .aluno-meta-pill i { color: var(--red); font-size: 0.82rem; }
-    .aluno-perfil-actions { display: flex; gap: 8px; flex-shrink: 0; }
+
+    .aluno-meta-pill i {
+      color: var(--red);
+      font-size: 0.82rem;
+    }
+
+    .aluno-perfil-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
 
     /* ── Anamnese do perfil (cadastro) ──────────────────── */
     .anamnese-perfil-wrap {
@@ -52,312 +117,822 @@
       cursor: pointer;
       transition: border-color 0.18s, background 0.18s;
     }
-    .anamnese-perfil-wrap:hover { background: #1c1010; }
-    .anamnese-perfil-label {
-      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--red); margin-bottom: 4px;
-      display: flex; align-items: center; gap: 5px;
+
+    .anamnese-perfil-wrap:hover {
+      background: #1c1010;
     }
+
+    .anamnese-perfil-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
     .anamnese-perfil-texto {
-      font-size: 0.82rem; color: var(--white-muted); line-height: 1.5;
-      overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2;
+      font-size: 0.82rem;
+      color: var(--white-muted);
+      line-height: 1.5;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
     }
-    .anamnese-perfil-wrap.expandido .anamnese-perfil-texto { display: block; }
-    .anamnese-perfil-toggle { font-size: 0.7rem; color: var(--white-faint); margin-top: 4px; }
+
+    .anamnese-perfil-wrap.expandido .anamnese-perfil-texto {
+      display: block;
+    }
+
+    .anamnese-perfil-toggle {
+      font-size: 0.7rem;
+      color: var(--white-faint);
+      margin-top: 4px;
+    }
 
     /* ══════════════════════════════════════════════════════
        CALENDÁRIO
     ══════════════════════════════════════════════════════ */
-    .cal-section { margin-bottom: 20px; }
+    .cal-section {
+      margin-bottom: 20px;
+    }
+
     .cal-header {
-      display: flex; align-items: center; justify-content: space-between;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       margin-bottom: 14px;
     }
-    .cal-titulo { font-size: 1rem; font-weight: 700; color: var(--white); text-transform: capitalize; }
-    .cal-nav-btns { display: flex; gap: 6px; }
+
+    .cal-titulo {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      text-transform: capitalize;
+    }
+
+    .cal-nav-btns {
+      display: flex;
+      gap: 6px;
+    }
+
     .cal-nav-btn {
-      width: 34px; height: 34px; border-radius: 8px;
-      background: var(--black-elevated); border: 1px solid var(--black-border);
-      color: var(--white-muted); font-size: 0.9rem; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--black-elevated);
+      border: 1px solid var(--black-border);
+      color: var(--white-muted);
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       transition: all 0.16s;
     }
-    .cal-nav-btn:hover { border-color: var(--red); color: var(--white); }
-    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+
+    .cal-nav-btn:hover {
+      border-color: var(--red);
+      color: var(--white);
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
     .cal-day-header {
-      text-align: center; font-size: 0.65rem; font-weight: 700;
-      letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--white-faint); padding: 4px 0 8px;
+      text-align: center;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--white-faint);
+      padding: 4px 0 8px;
     }
-    .cal-day-header.fim-semana { color: #554444; }
+
+    .cal-day-header.fim-semana {
+      color: #554444;
+    }
+
     .cal-day {
-      aspect-ratio: 1; border-radius: 8px;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      cursor: pointer; position: relative;
-      border: 1px solid transparent; transition: all 0.15s;
-      min-height: 38px; background: transparent; gap: 2px;
+      aspect-ratio: 1;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      border: 1px solid transparent;
+      transition: all 0.15s;
+      min-height: 38px;
+      background: transparent;
+      gap: 2px;
     }
-    .cal-day:hover { background: var(--black-elevated); border-color: var(--black-border); }
-    .cal-day.outro-mes { opacity: 0.25; pointer-events: none; }
-    .cal-day.hoje { border-color: var(--red) !important; background: rgba(220,38,38,0.08); }
-    .cal-day.selecionado { background: var(--red) !important; border-color: var(--red) !important; }
-    .cal-day.selecionado .cal-day-num { color: #fff !important; }
-    .cal-day.tem-treino { border-color: rgba(220,38,38,0.3); }
-    .cal-day.tem-treino:not(.selecionado) { background: rgba(220,38,38,0.05); }
-    /* Ponto verde = dia com anamnese salva no Firestore */
+
+    .cal-day:hover {
+      background: var(--black-elevated);
+      border-color: var(--black-border);
+    }
+
+    .cal-day.outro-mes {
+      opacity: 0.25;
+      pointer-events: none;
+    }
+
+    .cal-day.hoje {
+      border-color: var(--red) !important;
+      background: rgba(220, 38, 38, 0.08);
+    }
+
+    .cal-day.selecionado {
+      background: var(--red) !important;
+      border-color: var(--red) !important;
+    }
+
+    .cal-day.selecionado .cal-day-num {
+      color: #fff !important;
+    }
+
+    .cal-day.tem-treino {
+      border-color: rgba(220, 38, 38, 0.3);
+    }
+
+    .cal-day.tem-treino:not(.selecionado) {
+      background: rgba(220, 38, 38, 0.05);
+    }
+
     .cal-day.tem-anamnese-dia::before {
-      content: ''; position: absolute; top: 4px; right: 4px;
-      width: 5px; height: 5px; border-radius: 50%; background: #22c474;
+      content: '';
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #22c474;
     }
-    .cal-day-num { font-size: 0.82rem; font-weight: 600; color: var(--white-muted); line-height: 1; }
-    .cal-day.hoje:not(.selecionado) .cal-day-num { color: var(--red); font-weight: 800; }
-    .cal-day.tem-treino:not(.selecionado) .cal-day-num { color: var(--white); }
-    .cal-day-dots { display: flex; gap: 2px; }
-    .cal-dot { width: 4px; height: 4px; border-radius: 50%; }
-    .cal-dot.Superior { background: #60a5fa; }
-    .cal-dot.Inferior { background: #4ade80; }
-    .cal-dot.Cardio   { background: #fbbf24; }
-    .cal-day.selecionado .cal-dot { background: rgba(255,255,255,0.7); }
+
+    .cal-day-num {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--white-muted);
+      line-height: 1;
+    }
+
+    .cal-day.hoje:not(.selecionado) .cal-day-num {
+      color: var(--red);
+      font-weight: 800;
+    }
+
+    .cal-day.tem-treino:not(.selecionado) .cal-day-num {
+      color: var(--white);
+    }
+
+    .cal-day-dots {
+      display: flex;
+      gap: 2px;
+    }
+
+    .cal-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+    }
+
+    .cal-dot.Superior {
+      background: #60a5fa;
+    }
+
+    .cal-dot.Inferior {
+      background: #4ade80;
+    }
+
+    .cal-dot.Cardio {
+      background: #fbbf24;
+    }
+
+    .cal-day.selecionado .cal-dot {
+      background: rgba(255, 255, 255, 0.7);
+    }
 
     /* ══════════════════════════════════════════════════════
        PAINEL DO DIA
     ══════════════════════════════════════════════════════ */
     .dia-painel {
-      background: var(--black-card); border: 1px solid var(--black-border);
-      border-radius: 14px; overflow: hidden; margin-bottom: 16px;
+      background: var(--black-card);
+      border: 1px solid var(--black-border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 16px;
       animation: fadeSlideDown 0.22s ease;
     }
+
     @keyframes fadeSlideDown {
-      from { opacity: 0; transform: translateY(-8px); }
-      to   { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
+
     .dia-painel-header {
-      padding: 14px 18px; border-bottom: 1px solid var(--black-border);
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; flex-wrap: wrap;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--black-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    .dia-painel-data { display: flex; flex-direction: column; gap: 2px; }
-    .dia-painel-data strong { font-size: 1rem; font-weight: 700; color: var(--white); text-transform: capitalize; }
-    .dia-painel-data span   { font-size: 0.75rem; color: var(--white-muted); }
-    .dia-painel-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .dia-painel-data {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .dia-painel-data strong {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      text-transform: capitalize;
+    }
+
+    .dia-painel-data span {
+      font-size: 0.75rem;
+      color: var(--white-muted);
+    }
+
+    .dia-painel-badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
 
     /* ── Anamnese do dia ─────────────────────────────────── */
     .anamnese-dia-section {
-      padding: 16px 18px; border-bottom: 1px solid var(--black-border);
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--black-border);
     }
+
     .anamnese-dia-label {
-      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--red); margin-bottom: 10px;
-      display: flex; align-items: center; gap: 6px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
+
     .anamnese-dia-label .dot-indicador {
-      width: 6px; height: 6px; border-radius: 50%; background: var(--red);
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--red);
       animation: pulse 2s infinite;
     }
+
     @keyframes pulse {
-      0%,100% { opacity:1; transform:scale(1); }
-      50%      { opacity:0.5; transform:scale(1.4); }
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.5;
+        transform: scale(1.4);
+      }
     }
+
     .anamnese-dia-textarea {
-      width: 100%; background: var(--black-elevated);
-      border: 1px solid var(--black-border); border-radius: 10px;
-      color: var(--white); font-family: inherit; font-size: 0.88rem;
-      line-height: 1.6; padding: 12px 14px; resize: vertical;
-      min-height: 90px; max-height: 240px; outline: none;
+      width: 100%;
+      background: var(--black-elevated);
+      border: 1px solid var(--black-border);
+      border-radius: 10px;
+      color: var(--white);
+      font-family: inherit;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      padding: 12px 14px;
+      resize: vertical;
+      min-height: 90px;
+      max-height: 240px;
+      outline: none;
       transition: border-color 0.18s, box-shadow 0.18s;
     }
+
     .anamnese-dia-textarea:focus {
-      border-color: var(--red); box-shadow: 0 0 0 3px rgba(220,38,38,0.15);
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
     }
-    .anamnese-dia-textarea::placeholder { color: var(--white-faint); }
 
-    /* Viewer: textarea bloqueada */
+    .anamnese-dia-textarea::placeholder {
+      color: var(--white-faint);
+    }
+
     .anamnese-dia-textarea:disabled {
-      opacity: 0.6; cursor: not-allowed;
+      opacity: 0.6;
+      cursor: not-allowed;
     }
+
     .anamnese-viewer-aviso {
-      display: flex; align-items: center; gap: 6px;
-      font-size: 0.76rem; color: var(--white-faint);
-      margin-top: 8px; font-style: italic;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      color: var(--white-faint);
+      margin-top: 8px;
+      font-style: italic;
     }
-    .anamnese-viewer-aviso i { color: var(--red); }
 
-    .anamnese-dia-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .anamnese-viewer-aviso i {
+      color: var(--red);
+    }
+
+    .anamnese-dia-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+
     .anamnese-dia-chip {
-      padding: 3px 9px; border-radius: 20px;
+      padding: 3px 9px;
+      border-radius: 20px;
       border: 1px solid var(--black-border);
-      background: var(--black-card); color: var(--white-muted);
-      font-size: 0.72rem; font-weight: 600; cursor: pointer; transition: all 0.15s;
+      background: var(--black-card);
+      color: var(--white-muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
     }
-    .anamnese-dia-chip:hover { border-color: var(--red); color: var(--white); }
 
-    .anamnese-salvar-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
-    .anamnese-salvo-badge {
-      display: none; align-items: center; gap: 4px;
-      font-size: 0.75rem; color: #22c474;
+    .anamnese-dia-chip:hover {
+      border-color: var(--red);
+      color: var(--white);
     }
-    .anamnese-salvo-badge.show { display: flex; }
+
+    .anamnese-salvar-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .anamnese-salvo-badge {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.75rem;
+      color: #22c474;
+    }
+
+    .anamnese-salvo-badge.show {
+      display: flex;
+    }
 
     /* Histórico */
-    .anamnese-historico-wrap { margin-top: 16px; }
+    .anamnese-historico-wrap {
+      margin-top: 16px;
+    }
+
     .anamnese-historico-label {
-      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em;
-      text-transform: uppercase; color: var(--white-faint);
-      margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--white-faint);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
+
     .anamnese-historico-label::after {
-      content: ''; flex: 1; height: 1px; background: var(--black-border);
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--black-border);
     }
+
     .anamnese-hist-item {
-      background: var(--black-elevated); border: 1px solid var(--black-border);
-      border-radius: 8px; padding: 10px 12px; margin-bottom: 6px;
+      background: var(--black-elevated);
+      border: 1px solid var(--black-border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 6px;
     }
+
     .anamnese-hist-meta {
-      font-size: 0.7rem; color: var(--white-faint); margin-bottom: 4px;
-      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      font-size: 0.7rem;
+      color: var(--white-faint);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
-    .anamnese-hist-meta strong { color: var(--red); }
-    .anamnese-hist-texto { font-size: 0.83rem; color: var(--white-muted); line-height: 1.5; }
+
+    .anamnese-hist-meta strong {
+      color: var(--red);
+    }
+
+    .anamnese-hist-texto {
+      font-size: 0.83rem;
+      color: var(--white-muted);
+      line-height: 1.5;
+    }
 
     /* Loading spinner inline */
     .anam-loading {
-      display: flex; align-items: center; gap: 8px;
-      font-size: 0.8rem; color: var(--white-faint); padding: 12px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--white-faint);
+      padding: 12px 0;
     }
+
     .anam-loading::before {
       content: '';
-      width: 14px; height: 14px; border-radius: 50%;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
       border: 2px solid var(--black-border);
       border-top-color: var(--red);
-      animation: spin 0.7s linear infinite; flex-shrink: 0;
+      animation: spin 0.7s linear infinite;
+      flex-shrink: 0;
     }
-    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
 
     .anamnese-vazia {
-      text-align: center; padding: 16px;
-      font-size: 0.8rem; color: var(--white-faint); font-style: italic;
+      text-align: center;
+      padding: 16px;
+      font-size: 0.8rem;
+      color: var(--white-faint);
+      font-style: italic;
     }
 
     /* ── Blocos de treino ─────────────────────────────────── */
     .dia-vazio {
-      text-align: center; padding: 40px 20px;
-      color: var(--white-faint); font-size: 0.88rem;
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--white-faint);
+      font-size: 0.88rem;
     }
-    .dia-vazio i { font-size: 2.5rem; display: block; margin-bottom: 12px; opacity: 0.4; }
-    .treino-bloco { padding: 18px; border-bottom: 1px solid var(--black-border); }
-    .treino-bloco:last-child { border-bottom: none; }
+
+    .dia-vazio i {
+      font-size: 2.5rem;
+      display: block;
+      margin-bottom: 12px;
+      opacity: 0.4;
+    }
+
+    .treino-bloco {
+      padding: 18px;
+      border-bottom: 1px solid var(--black-border);
+    }
+
+    .treino-bloco:last-child {
+      border-bottom: none;
+    }
+
     .treino-bloco-header {
-      display: flex; justify-content: space-between;
-      align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 8px;
     }
-    .treino-bloco-titulo { font-size: 0.95rem; font-weight: 700; color: var(--white); }
+
+    .treino-bloco-titulo {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
     .cat-badge {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 3px 10px; border-radius: 20px;
-      font-size: 0.72rem; font-weight: 700; margin-bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-bottom: 12px;
     }
-    .cat-badge.Superior { background: #2563eb22; color: #60a5fa; border: 1px solid #2563eb55; }
-    .cat-badge.Inferior { background: #16a34a22; color: #4ade80; border: 1px solid #16a34a55; }
-    .cat-badge.Cardio   { background: #d9770622; color: #fbbf24; border: 1px solid #d9770655; }
-    .progress-mini { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+
+    .cat-badge.Superior {
+      background: #2563eb22;
+      color: #60a5fa;
+      border: 1px solid #2563eb55;
+    }
+
+    .cat-badge.Inferior {
+      background: #16a34a22;
+      color: #4ade80;
+      border: 1px solid #16a34a55;
+    }
+
+    .cat-badge.Cardio {
+      background: #d9770622;
+      color: #fbbf24;
+      border: 1px solid #d9770655;
+    }
+
+    .progress-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
     .progress-mini-bar {
-      flex: 1; height: 6px; background: var(--black-border);
-      border-radius: 99px; overflow: hidden;
+      flex: 1;
+      height: 6px;
+      background: var(--black-border);
+      border-radius: 99px;
+      overflow: hidden;
     }
+
     .progress-mini-fill {
-      height: 100%; background: var(--red);
-      border-radius: 99px; transition: width 0.4s ease;
+      height: 100%;
+      background: var(--red);
+      border-radius: 99px;
+      transition: width 0.4s ease;
     }
+
     .progress-mini-pct {
-      font-size: 0.75rem; font-weight: 700; color: var(--white-muted);
-      min-width: 32px; text-align: right;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--white-muted);
+      min-width: 32px;
+      text-align: right;
     }
 
     /* ── Foto upload / preview ───────────────────────────── */
     .foto-upload-area {
-      border: 2px dashed var(--black-border); border-radius: 12px;
-      padding: 18px; text-align: center; cursor: pointer;
-      background: var(--black-elevated); transition: border-color 0.2s;
+      border: 2px dashed var(--black-border);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      cursor: pointer;
+      background: var(--black-elevated);
+      transition: border-color 0.2s;
     }
-    .foto-upload-area:hover { border-color: var(--red); }
-    .foto-upload-area i { font-size: 1.8rem; color: var(--white-faint); display: block; margin-bottom: 5px; }
-    .foto-upload-area p  { font-size: 0.8rem; color: var(--white-muted); margin: 0; }
+
+    .foto-upload-area:hover {
+      border-color: var(--red);
+    }
+
+    .foto-upload-area i {
+      font-size: 1.8rem;
+      color: var(--white-faint);
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .foto-upload-area p {
+      font-size: 0.8rem;
+      color: var(--white-muted);
+      margin: 0;
+    }
+
     .foto-edit-preview {
-      display: flex; align-items: center; gap: 12px;
-      background: var(--black-elevated); border: 1px solid var(--black-border);
-      border-radius: 10px; padding: 10px 12px; margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--black-elevated);
+      border: 1px solid var(--black-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 8px;
     }
+
     .foto-edit-thumb {
-      width: 52px; height: 52px; border-radius: 50%; object-fit: cover;
-      border: 2px solid var(--red); cursor: zoom-in; flex-shrink: 0; transition: transform 0.15s;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--red);
+      cursor: zoom-in;
+      flex-shrink: 0;
+      transition: transform 0.15s;
     }
-    .foto-edit-thumb:hover { transform: scale(1.08); }
-    .foto-edit-info { flex: 1; }
-    .foto-edit-info strong { font-size: 0.85rem; color: var(--white); display: block; }
-    .foto-edit-info span   { font-size: 0.75rem; color: var(--white-muted); }
+
+    .foto-edit-thumb:hover {
+      transform: scale(1.08);
+    }
+
+    .foto-edit-info {
+      flex: 1;
+    }
+
+    .foto-edit-info strong {
+      font-size: 0.85rem;
+      color: var(--white);
+      display: block;
+    }
+
+    .foto-edit-info span {
+      font-size: 0.75rem;
+      color: var(--white-muted);
+    }
 
     /* ── Cropper ─────────────────────────────────────────── */
     .cropper-overlay {
-      position: fixed; inset: 0; z-index: 1200;
-      background: rgba(0,0,0,0.95);
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      gap: 16px; padding: 20px;
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(0, 0, 0, 0.95);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 20px;
     }
-    .cropper-overlay.d-none { display: none; }
-    .cropper-title { color: var(--white); font-size: 1rem; font-weight: 700; align-self: flex-start; }
+
+    .cropper-overlay.d-none {
+      display: none;
+    }
+
+    .cropper-title {
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 700;
+      align-self: flex-start;
+    }
+
     .cropper-viewport {
-      width: min(300px,85vw); height: min(300px,85vw); border-radius: 50%;
-      overflow: hidden; border: 3px solid var(--red);
-      position: relative; background: #111; cursor: grab;
-      user-select: none; touch-action: none;
+      width: min(300px, 85vw);
+      height: min(300px, 85vw);
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--red);
+      position: relative;
+      background: #111;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
     }
-    .cropper-viewport:active { cursor: grabbing; }
-    .cropper-viewport canvas { position: absolute; transform-origin: top left; }
-    .cropper-controls { display: flex; align-items: center; gap: 12px; width: min(300px,85vw); }
-    .cropper-controls i { color: var(--white-muted); font-size: 0.9rem; flex-shrink: 0; }
-    .cropper-slider { flex: 1; accent-color: var(--red); cursor: pointer; }
-    .cropper-hint { font-size: 0.74rem; color: var(--white-faint); }
-    .cropper-actions { display: flex; gap: 10px; width: min(300px,85vw); }
-    .cropper-actions button { flex: 1; }
+
+    .cropper-viewport:active {
+      cursor: grabbing;
+    }
+
+    .cropper-viewport canvas {
+      position: absolute;
+      transform-origin: top left;
+    }
+
+    .cropper-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: min(300px, 85vw);
+    }
+
+    .cropper-controls i {
+      color: var(--white-muted);
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .cropper-slider {
+      flex: 1;
+      accent-color: var(--red);
+      cursor: pointer;
+    }
+
+    .cropper-hint {
+      font-size: 0.74rem;
+      color: var(--white-faint);
+    }
+
+    .cropper-actions {
+      display: flex;
+      gap: 10px;
+      width: min(300px, 85vw);
+    }
+
+    .cropper-actions button {
+      flex: 1;
+    }
 
     /* ── Lightbox ─────────────────────────────────────────── */
     .lightbox-overlay {
-      position: fixed; inset: 0; z-index: 2000;
-      background: rgba(0,0,0,0.97);
-      display: flex; align-items: center; justify-content: center;
-      cursor: zoom-out; animation: lbFadeIn 0.18s ease;
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(0, 0, 0, 0.97);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-out;
+      animation: lbFadeIn 0.18s ease;
     }
-    .lightbox-overlay.d-none { display: none; }
+
+    .lightbox-overlay.d-none {
+      display: none;
+    }
+
     .lightbox-overlay img {
-      max-width: 88vw; max-height: 86vh; border-radius: 18px;
-      border: 2px solid rgba(255,255,255,0.1);
-      box-shadow: 0 0 80px rgba(0,0,0,0.9);
-      object-fit: contain; animation: lbZoomIn 0.2s ease;
+      max-width: 88vw;
+      max-height: 86vh;
+      border-radius: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 0 80px rgba(0, 0, 0, 0.9);
+      object-fit: contain;
+      animation: lbZoomIn 0.2s ease;
     }
+
     .lightbox-nome {
-      position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
-      background: rgba(0,0,0,0.75); color: #fff; font-size: 0.9rem; font-weight: 600;
-      padding: 7px 22px; border-radius: 40px;
-      backdrop-filter: blur(10px); white-space: nowrap; pointer-events: none;
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.75);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 7px 22px;
+      border-radius: 40px;
+      backdrop-filter: blur(10px);
+      white-space: nowrap;
+      pointer-events: none;
     }
+
     .lightbox-close {
-      position: absolute; top: 16px; right: 16px;
-      background: rgba(255,255,255,0.1); border: none; color: #fff;
-      font-size: 1.4rem; cursor: pointer; width: 42px; height: 42px;
-      border-radius: 50%; display: flex; align-items: center; justify-content: center;
-      transition: background 0.15s; pointer-events: all;
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #fff;
+      font-size: 1.4rem;
+      cursor: pointer;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+      pointer-events: all;
     }
-    .lightbox-close:hover { background: var(--red); }
-    @keyframes lbFadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .lightbox-close:hover {
+      background: var(--red);
+    }
+
+    @keyframes lbFadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
     @keyframes lbZoomIn {
-      from { transform: scale(0.84); opacity: 0; }
-      to   { transform: scale(1);    opacity: 1; }
+      from {
+        transform: scale(0.84);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
     }
   </style>
 </head>
+
 <body class="page">
 
   <div id="navbar-root"></div>
@@ -395,7 +970,7 @@
         <div class="cal-nav-btns">
           <button class="cal-nav-btn" id="cal-prev"><i class="bi bi-chevron-left"></i></button>
           <button class="cal-nav-btn" id="cal-hoje-btn"
-                  style="font-size:0.7rem;font-weight:700;width:auto;padding:0 10px;">Hoje</button>
+            style="font-size:0.7rem;font-weight:700;width:auto;padding:0 10px;">Hoje</button>
           <button class="cal-nav-btn" id="cal-next"><i class="bi bi-chevron-right"></i></button>
         </div>
       </div>
@@ -420,7 +995,8 @@
       <div class="form-group">
         <label>Foto</label>
         <div class="foto-upload-area" onclick="document.getElementById('edit-foto-input').click()">
-          <i class="bi bi-camera"></i><p>Clique para trocar a foto</p>
+          <i class="bi bi-camera"></i>
+          <p>Clique para trocar a foto</p>
         </div>
         <input type="file" id="edit-foto-input" accept="image/*" style="display:none">
         <div id="edit-foto-preview"></div>
@@ -432,13 +1008,20 @@
       <div class="form-group">
         <label>Horário</label>
         <select id="edit-horario">
-          <option value="06:00">06:00</option><option value="07:00">07:00</option>
-          <option value="08:00">08:00</option><option value="09:00">09:00</option>
-          <option value="10:00">10:00</option><option value="11:00">11:00</option>
-          <option value="12:00">12:00</option><option value="13:00">13:00</option>
-          <option value="14:00">14:00</option><option value="15:00">15:00</option>
-          <option value="16:00">16:00</option><option value="17:00">17:00</option>
-          <option value="18:00">18:00</option><option value="19:00">19:00</option>
+          <option value="06:00">06:00</option>
+          <option value="07:00">07:00</option>
+          <option value="08:00">08:00</option>
+          <option value="09:00">09:00</option>
+          <option value="10:00">10:00</option>
+          <option value="11:00">11:00</option>
+          <option value="12:00">12:00</option>
+          <option value="13:00">13:00</option>
+          <option value="14:00">14:00</option>
+          <option value="15:00">15:00</option>
+          <option value="16:00">16:00</option>
+          <option value="17:00">17:00</option>
+          <option value="18:00">18:00</option>
+          <option value="19:00">19:00</option>
           <option value="20:00">20:00</option>
         </select>
       </div>
@@ -475,68 +1058,73 @@
   </div>
 
   <script type="module">
-    import { initAuth }                                from "./js/auth.js";
-    import { DB }                                      from "./js/data.js";
+    import { initAuth } from "./js/auth.js";
+    import { DB } from "./js/data.js";
     import { Toast, Fmt, renderNavbar, confirmAction } from "./js/app.js";
-    // ▼ NOVO: importa a camada Firestore de anamneses
-    import { getRelatosDia, getRelatosMes, addRelato } from "./js/anamneseDB.js";
+    // ── ATUALIZADO: getDiasComRelatos em vez de getRelatosMes ──
+    import { getRelatosDia, getDiasComRelatos, addRelato } from "./js/anamneseDB.js";
 
     // ── Auth ──────────────────────────────────────────────────
     const session = await initAuth();
     if (!session) { window.location.href = "index.html"; }
     renderNavbar(document.getElementById("navbar-root"));
 
-    // role do usuário: "editor" pode escrever, "viewer" só lê
     const isEditor = session.role === "editor" || session.role === "admin";
 
-    const params  = new URLSearchParams(window.location.search);
+    const params = new URLSearchParams(window.location.search);
     const alunoId = params.get("id");
     if (!alunoId) { window.location.href = "dashboard.html"; }
 
-    const DIAS_SEMANA = ["Domingo","Segunda","Terca","Quarta","Quinta","Sexta","Sabado"];
+    const DIAS_SEMANA = ["Domingo", "Segunda", "Terca", "Quarta", "Quinta", "Sexta", "Sabado"];
     const NOME_DIA_LONGO = {
-      Segunda:"Segunda-feira", Terca:"Terça-feira", Quarta:"Quarta-feira",
-      Quinta:"Quinta-feira",   Sexta:"Sexta-feira", Sabado:"Sábado", Domingo:"Domingo",
+      Segunda: "Segunda-feira", Terca: "Terça-feira", Quarta: "Quarta-feira",
+      Quinta: "Quinta-feira", Sexta: "Sexta-feira", Sabado: "Sábado", Domingo: "Domingo",
     };
-    const CAT_ICON = { Superior:"bi-arrow-up-circle", Inferior:"bi-arrow-down-circle", Cardio:"bi-heart-pulse" };
-    const MESES_PT = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho",
-                      "Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+    const CAT_ICON = { Superior: "bi-arrow-up-circle", Inferior: "bi-arrow-down-circle", Cardio: "bi-heart-pulse" };
+    const MESES_PT = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+      "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
     const ANAMNESE_CHIPS = [
       "Bem disposto(a)", "Cansado(a)", "Dor muscular", "Dor lombar",
       "Dor no joelho", "Dor no ombro", "Pressão alta", "Sem queixas",
       "Estressado(a)", "Mal dormiu", "Hidratado(a)", "Em jejum",
     ];
 
-    let aluno          = null;
+    let aluno = null;
     let todosOsTreinos = [];
-    let calAno         = new Date().getFullYear();
-    let calMes         = new Date().getMonth();
+    let calAno = new Date().getFullYear();
+    let calMes = new Date().getMonth();
     let diaSelecionado = null;
 
-    // Cache de anamneses do mês atual vindo do Firestore
-    // { "2026-04-07": [{id, texto, usuario, uid, ts}], ... }
-    let anamCache = {};
+    // ── ATUALIZADO: dois caches separados ─────────────────────
+    // diasComRelatos → Set<string> com datas ISO que têm relato
+    //   carregado com 1 leitura ao navegar de mês
+    // relatosCache   → { [isoDate]: Array<relato> }
+    //   populado sob demanda ao abrir o painel de cada dia
+    let diasComRelatos = new Set();
+    let relatosCache = {};
 
+    // ─────────────────────────────────────────────────────────
     function hoje() {
       const d = new Date();
       return isoDate(d.getFullYear(), d.getMonth(), d.getDate());
     }
     function isoDate(y, m, d) {
-      return `${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+      return `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
     }
     function diaSemana(isoStr) {
-      const [y,m,d] = isoStr.split("-").map(Number);
-      return DIAS_SEMANA[new Date(y, m-1, d).getDay()];
+      const [y, m, d] = isoStr.split("-").map(Number);
+      return DIAS_SEMANA[new Date(y, m - 1, d).getDay()];
     }
     function formatDataLonga(isoStr) {
-      const [y,m,d] = isoStr.split("-").map(Number);
-      const ds = DIAS_SEMANA[new Date(y, m-1, d).getDay()];
-      return `${NOME_DIA_LONGO[ds]||ds}, ${d} de ${MESES_PT[m-1]} de ${y}`;
+      const [y, m, d] = isoStr.split("-").map(Number);
+      const ds = DIAS_SEMANA[new Date(y, m - 1, d).getDay()];
+      return `${NOME_DIA_LONGO[ds] || ds}, ${d} de ${MESES_PT[m - 1]} de ${y}`;
     }
 
-    // ── Carrega mês do Firestore e atualiza cache ─────────
+    // ── ATUALIZADO: 1 leitura no lugar de 31 ─────────────────
     async function carregarMes(ano, mes) {
-      anamCache = await getRelatosMes(alunoId, ano, mes);
+      diasComRelatos = await getDiasComRelatos(alunoId, ano, mes);
+      relatosCache = {};   // limpa cache de dias ao trocar de mês
       renderCalendario();
     }
 
@@ -544,7 +1132,7 @@
     // LIGHTBOX
     // ════════════════════════════════════════════════════════════
     window.abrirLightbox = (src, nome) => {
-      document.getElementById("lightbox-img").src          = src;
+      document.getElementById("lightbox-img").src = src;
       document.getElementById("lightbox-nome").textContent = nome;
       document.getElementById("lightbox-overlay").classList.remove("d-none");
       document.body.style.overflow = "hidden";
@@ -557,42 +1145,41 @@
     document.addEventListener("keydown", e => { if (e.key === "Escape") fecharLightbox(); });
 
     // ════════════════════════════════════════════════════════════
-    // CROPPER (sem alterações)
+    // CROPPER
     // ════════════════════════════════════════════════════════════
     const SIZE = 400;
-    let _cropImg=null,_cropScale=1,_cropOffX=0,_cropOffY=0;
-    let _cropDragging=false,_cropLastX=0,_cropLastY=0;
-    let _cropResolve=null,_lastPinchDist=null;
-    const cropOverlay  = document.getElementById("cropper-overlay");
-    const cropCanvas   = document.getElementById("cropper-canvas");
+    let _cropImg = null, _cropScale = 1, _cropOffX = 0, _cropOffY = 0;
+    let _cropDragging = false, _cropLastX = 0, _cropLastY = 0;
+    let _cropResolve = null, _lastPinchDist = null;
+    const cropOverlay = document.getElementById("cropper-overlay");
+    const cropCanvas = document.getElementById("cropper-canvas");
     const cropViewport = document.getElementById("cropper-viewport");
-    const cropZoom     = document.getElementById("cropper-zoom");
-    const ctx          = cropCanvas.getContext("2d");
-    cropCanvas.width   = SIZE; cropCanvas.height = SIZE;
-    function _drawCrop(){if(!_cropImg)return;ctx.clearRect(0,0,SIZE,SIZE);ctx.save();ctx.translate(_cropOffX,_cropOffY);ctx.scale(_cropScale,_cropScale);ctx.drawImage(_cropImg,0,0);ctx.restore();}
-    function _fitInitial(){const vw=cropViewport.clientWidth;const fit=Math.max(vw/_cropImg.naturalWidth,vw/_cropImg.naturalHeight);_cropScale=fit;cropZoom.min=(fit*0.5).toFixed(3);cropZoom.max=(fit*4).toFixed(3);cropZoom.step=(fit*0.01).toFixed(4);cropZoom.value=fit;_cropOffX=(SIZE-_cropImg.naturalWidth*fit)/2;_cropOffY=(SIZE-_cropImg.naturalHeight*fit)/2;}
-    function _scaleCropCanvas(){const ratio=cropViewport.clientWidth/SIZE;cropCanvas.style.width=SIZE*ratio+"px";cropCanvas.style.height=SIZE*ratio+"px";cropCanvas.style.left=cropCanvas.style.top="0";}
-    function abrirCropper(file){return new Promise(resolve=>{_cropResolve=resolve;const reader=new FileReader();reader.onload=e=>{_cropImg=new Image();_cropImg.onload=()=>{cropOverlay.classList.remove("d-none");_scaleCropCanvas();_fitInitial();_drawCrop();};_cropImg.src=e.target.result;};reader.readAsDataURL(file);});}
-    cropZoom.addEventListener("input",()=>{const novo=parseFloat(cropZoom.value),cx=SIZE/2,cy=SIZE/2;_cropOffX=cx-(cx-_cropOffX)*(novo/_cropScale);_cropOffY=cy-(cy-_cropOffY)*(novo/_cropScale);_cropScale=novo;_drawCrop();});
-    cropViewport.addEventListener("wheel",e=>{e.preventDefault();const novo=Math.min(Math.max(+cropZoom.min,_cropScale+(e.deltaY>0?-0.05:0.05)*_cropScale),+cropZoom.max);const ratio=cropViewport.clientWidth/SIZE;const mx=e.offsetX/ratio,my=e.offsetY/ratio;_cropOffX=mx-(mx-_cropOffX)*(novo/_cropScale);_cropOffY=my-(my-_cropOffY)*(novo/_cropScale);_cropScale=novo;cropZoom.value=novo;_drawCrop();},{passive:false});
-    cropViewport.addEventListener("mousedown",e=>{_cropDragging=true;_cropLastX=e.clientX;_cropLastY=e.clientY;});
-    window.addEventListener("mousemove",e=>{if(!_cropDragging)return;const r=cropViewport.clientWidth/SIZE;_cropOffX+=(e.clientX-_cropLastX)/r;_cropOffY+=(e.clientY-_cropLastY)/r;_cropLastX=e.clientX;_cropLastY=e.clientY;_drawCrop();});
-    window.addEventListener("mouseup",()=>{_cropDragging=false;});
-    cropViewport.addEventListener("touchstart",e=>{if(e.touches.length===1){_cropDragging=true;_cropLastX=e.touches[0].clientX;_cropLastY=e.touches[0].clientY;}},{passive:true});
-    cropViewport.addEventListener("touchmove",e=>{if(e.touches.length===2){e.preventDefault();const dist=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(_lastPinchDist){const novo=Math.min(Math.max(+cropZoom.min,_cropScale*(dist/_lastPinchDist)),+cropZoom.max);const cx=(e.touches[0].clientX+e.touches[1].clientX)/2;const cy=(e.touches[0].clientY+e.touches[1].clientY)/2;const ratio=cropViewport.clientWidth/SIZE;_cropOffX=cx/ratio-(cx/ratio-_cropOffX)*(novo/_cropScale);_cropOffY=cy/ratio-(cy/ratio-_cropOffY)*(novo/_cropScale);_cropScale=novo;cropZoom.value=novo;_drawCrop();}_lastPinchDist=dist;return;}if(!_cropDragging||e.touches.length!==1)return;e.preventDefault();const r=cropViewport.clientWidth/SIZE;_cropOffX+=(e.touches[0].clientX-_cropLastX)/r;_cropOffY+=(e.touches[0].clientY-_cropLastY)/r;_cropLastX=e.touches[0].clientX;_cropLastY=e.touches[0].clientY;_drawCrop();},{passive:false});
-    cropViewport.addEventListener("touchend",()=>{_cropDragging=false;_lastPinchDist=null;});
-    document.getElementById("cropper-confirmar").addEventListener("click",()=>{const dataURL=cropCanvas.toDataURL("image/jpeg",0.88);cropOverlay.classList.add("d-none");if(_cropResolve){_cropResolve(dataURL);_cropResolve=null;}});
-    document.getElementById("cropper-cancelar").addEventListener("click",()=>{cropOverlay.classList.add("d-none");if(_cropResolve){_cropResolve(null);_cropResolve=null;}});
+    const cropZoom = document.getElementById("cropper-zoom");
+    const ctx = cropCanvas.getContext("2d");
+    cropCanvas.width = SIZE; cropCanvas.height = SIZE;
+    function _drawCrop() { if (!_cropImg) return; ctx.clearRect(0, 0, SIZE, SIZE); ctx.save(); ctx.translate(_cropOffX, _cropOffY); ctx.scale(_cropScale, _cropScale); ctx.drawImage(_cropImg, 0, 0); ctx.restore(); }
+    function _fitInitial() { const vw = cropViewport.clientWidth; const fit = Math.max(vw / _cropImg.naturalWidth, vw / _cropImg.naturalHeight); _cropScale = fit; cropZoom.min = (fit * 0.5).toFixed(3); cropZoom.max = (fit * 4).toFixed(3); cropZoom.step = (fit * 0.01).toFixed(4); cropZoom.value = fit; _cropOffX = (SIZE - _cropImg.naturalWidth * fit) / 2; _cropOffY = (SIZE - _cropImg.naturalHeight * fit) / 2; }
+    function _scaleCropCanvas() { const ratio = cropViewport.clientWidth / SIZE; cropCanvas.style.width = SIZE * ratio + "px"; cropCanvas.style.height = SIZE * ratio + "px"; cropCanvas.style.left = cropCanvas.style.top = "0"; }
+    function abrirCropper(file) { return new Promise(resolve => { _cropResolve = resolve; const reader = new FileReader(); reader.onload = e => { _cropImg = new Image(); _cropImg.onload = () => { cropOverlay.classList.remove("d-none"); _scaleCropCanvas(); _fitInitial(); _drawCrop(); }; _cropImg.src = e.target.result; }; reader.readAsDataURL(file); }); }
+    cropZoom.addEventListener("input", () => { const novo = parseFloat(cropZoom.value), cx = SIZE / 2, cy = SIZE / 2; _cropOffX = cx - (cx - _cropOffX) * (novo / _cropScale); _cropOffY = cy - (cy - _cropOffY) * (novo / _cropScale); _cropScale = novo; _drawCrop(); });
+    cropViewport.addEventListener("wheel", e => { e.preventDefault(); const novo = Math.min(Math.max(+cropZoom.min, _cropScale + (e.deltaY > 0 ? -0.05 : 0.05) * _cropScale), +cropZoom.max); const ratio = cropViewport.clientWidth / SIZE; const mx = e.offsetX / ratio, my = e.offsetY / ratio; _cropOffX = mx - (mx - _cropOffX) * (novo / _cropScale); _cropOffY = my - (my - _cropOffY) * (novo / _cropScale); _cropScale = novo; cropZoom.value = novo; _drawCrop(); }, { passive: false });
+    cropViewport.addEventListener("mousedown", e => { _cropDragging = true; _cropLastX = e.clientX; _cropLastY = e.clientY; });
+    window.addEventListener("mousemove", e => { if (!_cropDragging) return; const r = cropViewport.clientWidth / SIZE; _cropOffX += (e.clientX - _cropLastX) / r; _cropOffY += (e.clientY - _cropLastY) / r; _cropLastX = e.clientX; _cropLastY = e.clientY; _drawCrop(); });
+    window.addEventListener("mouseup", () => { _cropDragging = false; });
+    cropViewport.addEventListener("touchstart", e => { if (e.touches.length === 1) { _cropDragging = true; _cropLastX = e.touches[0].clientX; _cropLastY = e.touches[0].clientY; } }, { passive: true });
+    cropViewport.addEventListener("touchmove", e => { if (e.touches.length === 2) { e.preventDefault(); const dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); if (_lastPinchDist) { const novo = Math.min(Math.max(+cropZoom.min, _cropScale * (dist / _lastPinchDist)), +cropZoom.max); const cx = (e.touches[0].clientX + e.touches[1].clientX) / 2; const cy = (e.touches[0].clientY + e.touches[1].clientY) / 2; const ratio = cropViewport.clientWidth / SIZE; _cropOffX = cx / ratio - (cx / ratio - _cropOffX) * (novo / _cropScale); _cropOffY = cy / ratio - (cy / ratio - _cropOffY) * (novo / _cropScale); _cropScale = novo; cropZoom.value = novo; _drawCrop(); } _lastPinchDist = dist; return; } if (!_cropDragging || e.touches.length !== 1) return; e.preventDefault(); const r = cropViewport.clientWidth / SIZE; _cropOffX += (e.touches[0].clientX - _cropLastX) / r; _cropOffY += (e.touches[0].clientY - _cropLastY) / r; _cropLastX = e.touches[0].clientX; _cropLastY = e.touches[0].clientY; _drawCrop(); }, { passive: false });
+    cropViewport.addEventListener("touchend", () => { _cropDragging = false; _lastPinchDist = null; });
+    document.getElementById("cropper-confirmar").addEventListener("click", () => { const dataURL = cropCanvas.toDataURL("image/jpeg", 0.88); cropOverlay.classList.add("d-none"); if (_cropResolve) { _cropResolve(dataURL); _cropResolve = null; } });
+    document.getElementById("cropper-cancelar").addEventListener("click", () => { cropOverlay.classList.add("d-none"); if (_cropResolve) { _cropResolve(null); _cropResolve = null; } });
 
     // ════════════════════════════════════════════════════════════
     // INIT
     // ════════════════════════════════════════════════════════════
     async function init() {
-      aluno          = await DB.getAluno(alunoId);
+      aluno = await DB.getAluno(alunoId);
       if (!aluno) { alert("Aluno não encontrado."); window.location.href = "dashboard.html"; return; }
       todosOsTreinos = await DB.getTreinosByAluno(alunoId);
       renderPerfil();
-      // Carrega anamneses do mês atual do Firestore e renderiza calendário
       await carregarMes(calAno, calMes);
       selecionarDia(hoje());
     }
@@ -603,17 +1190,17 @@
     function renderPerfil() {
       document.title = `C.T. Spartan — ${aluno.nome}`;
       const initials = Fmt.initials(aluno.nome);
-      const av       = document.getElementById("aluno-avatar");
+      const av = document.getElementById("aluno-avatar");
       if (aluno.foto) {
         av.classList.add("tem-foto");
         av.innerHTML = `<img src="${aluno.foto}" alt="${aluno.nome}" onerror="this.parentElement.innerHTML='${initials}';this.parentElement.classList.remove('tem-foto')">`;
-        av.onclick   = () => abrirLightbox(aluno.foto, aluno.nome);
+        av.onclick = () => abrirLightbox(aluno.foto, aluno.nome);
       } else {
         av.classList.remove("tem-foto"); av.innerHTML = initials; av.onclick = null;
       }
       document.getElementById("aluno-nome").textContent = aluno.nome;
       document.getElementById("aluno-meta").innerHTML = `
-        <div class="aluno-meta-pill"><i class="bi bi-clock"></i>${aluno.horario||'—'}</div>
+        <div class="aluno-meta-pill"><i class="bi bi-clock"></i>${aluno.horario || '—'}</div>
         <div class="aluno-meta-pill"><i class="bi bi-calendar-heart"></i>${Fmt.idade(aluno.idade)}</div>
         <div class="aluno-meta-pill"><i class="bi bi-speedometer2"></i>${Fmt.peso(aluno.peso)}</div>
         <div class="aluno-meta-pill"><i class="bi bi-journal-check"></i>${todosOsTreinos.length} treino(s)</div>`;
@@ -631,37 +1218,37 @@
     // ════════════════════════════════════════════════════════════
     function renderCalendario() {
       document.getElementById("cal-mes-titulo").textContent = `${MESES_PT[calMes]} ${calAno}`;
-      const grid          = document.getElementById("cal-grid");
-      const hj            = hoje();
+      const grid = document.getElementById("cal-grid");
+      const hj = hoje();
       const diasComTreino = new Set(todosOsTreinos.map(t => t.dia));
-      // Dias que têm ao menos 1 relato no Firestore (já carregados em anamCache)
-      const diasComAnam   = new Set(Object.keys(anamCache).filter(k => anamCache[k]?.length > 0));
+      // ── ATUALIZADO: usa o Set carregado com 1 leitura ────────
+      const diasComAnam = diasComRelatos;
 
       let html = "";
-      ["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"].forEach((d,i) => {
-        html += `<div class="cal-day-header${i>=5?" fim-semana":""}">${d}</div>`;
+      ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"].forEach((d, i) => {
+        html += `<div class="cal-day-header${i >= 5 ? " fim-semana" : ""}">${d}</div>`;
       });
 
       const primeiroDia = new Date(calAno, calMes, 1);
-      let offset        = (primeiroDia.getDay() + 6) % 7;
-      const diasNoMes   = new Date(calAno, calMes + 1, 0).getDate();
-      const mesPrev     = calMes === 0 ? 11 : calMes - 1;
-      const anoPrev     = calMes === 0 ? calAno - 1 : calAno;
+      let offset = (primeiroDia.getDay() + 6) % 7;
+      const diasNoMes = new Date(calAno, calMes + 1, 0).getDate();
+      const mesPrev = calMes === 0 ? 11 : calMes - 1;
+      const anoPrev = calMes === 0 ? calAno - 1 : calAno;
       const diasMesPrev = new Date(anoPrev, mesPrev + 1, 0).getDate();
 
       for (let i = 0; i < offset; i++)
-        html += `<div class="cal-day outro-mes"><div class="cal-day-num">${diasMesPrev-offset+1+i}</div></div>`;
+        html += `<div class="cal-day outro-mes"><div class="cal-day-num">${diasMesPrev - offset + 1 + i}</div></div>`;
 
       for (let d = 1; d <= diasNoMes; d++) {
-        const iso    = isoDate(calAno, calMes, d);
+        const iso = isoDate(calAno, calMes, d);
         const semana = diaSemana(iso);
-        const trDia  = todosOsTreinos.filter(t => t.dia === semana);
-        const dots   = trDia.map(t => `<div class="cal-dot ${t.categoria||''}"></div>`).join("");
+        const trDia = todosOsTreinos.filter(t => t.dia === semana);
+        const dots = trDia.map(t => `<div class="cal-dot ${t.categoria || ''}"></div>`).join("");
         let cls = "cal-day";
         if (diasComTreino.has(semana)) cls += " tem-treino";
-        if (diasComAnam.has(iso))      cls += " tem-anamnese-dia";
-        if (iso === hj)                cls += " hoje";
-        if (iso === diaSelecionado)    cls += " selecionado";
+        if (diasComAnam.has(iso)) cls += " tem-anamnese-dia";
+        if (iso === hj) cls += " hoje";
+        if (iso === diaSelecionado) cls += " selecionado";
         html += `
           <div class="${cls}" data-iso="${iso}" onclick="selecionarDia('${iso}')">
             <div class="cal-day-num">${d}</div>
@@ -695,59 +1282,64 @@
     // ════════════════════════════════════════════════════════════
     // PAINEL DO DIA
     // ════════════════════════════════════════════════════════════
-    window.selecionarDia = async function(iso) {
+    window.selecionarDia = async function (iso) {
       diaSelecionado = iso;
       renderCalendario();
       await renderDiaPainel(iso);
     };
 
     async function renderDiaPainel(iso) {
-      const root    = document.getElementById("dia-painel-root");
-      const semana  = diaSemana(iso);
+      const root = document.getElementById("dia-painel-root");
+      const semana = diaSemana(iso);
       const treinos = todosOsTreinos.filter(t => t.dia === semana)
-        .sort((a,b) => ({Superior:0,Inferior:1,Cardio:2}[a.categoria]??9) - ({Superior:0,Inferior:1,Cardio:2}[b.categoria]??9));
+        .sort((a, b) => ({ Superior: 0, Inferior: 1, Cardio: 2 }[a.categoria] ?? 9) - ({ Superior: 0, Inferior: 1, Cardio: 2 }[b.categoria] ?? 9));
+
+      // ── NOVO: pré-carrega TODAS as execuções do dia com 1 query por treino ──
+      // Antes: renderTreinoBloco fazia 1 getDoc por série dentro do loop
+      // Depois: tudo carregado no cache antes de entrar no loop
+      if (treinos.length > 0) {
+        await DB.preCarregarExecucoesDia(alunoId, iso, treinos);
+      }
 
       const badgesHTML = treinos.map(t =>
         `<span class="cat-badge ${t.categoria}">
-           <i class="bi ${CAT_ICON[t.categoria]||'bi-star'}"></i>${t.categoria}
-         </span>`
+       <i class="bi ${CAT_ICON[t.categoria] || 'bi-star'}"></i>${t.categoria}
+     </span>`
       ).join("") || `<span style="font-size:0.78rem;color:var(--white-faint);">Descanso</span>`;
 
+      // Com o cache já populado, os Promise.all dentro de renderTreinoBloco
+      // resolvem em memória — zero queries adicionais ao Firestore
       const blocosHTML = treinos.length > 0
         ? (await Promise.all(treinos.map(t => renderTreinoBloco(t, iso)))).join("")
         : `<div class="dia-vazio">
-             <i class="bi bi-moon-stars"></i>
-             <strong>Descanso</strong>
-             <p style="margin-top:6px;">Nenhum treino para ${NOME_DIA_LONGO[semana]||semana}.</p>
-           </div>`;
+         <i class="bi bi-moon-stars"></i>
+         <strong>Descanso</strong>
+         <p style="margin-top:6px;">Nenhum treino para ${NOME_DIA_LONGO[semana] || semana}.</p>
+       </div>`;
 
-      // Renderiza painel com loading da anamnese
       root.innerHTML = `
-        <div class="dia-painel">
-          <div class="dia-painel-header">
-            <div class="dia-painel-data">
-              <strong>${formatDataLonga(iso)}</strong>
-              <span>${iso === hoje() ? "Hoje" : ""}</span>
-            </div>
-            <div class="dia-painel-badges">${badgesHTML}</div>
-          </div>
+    <div class="dia-painel">
+      <div class="dia-painel-header">
+        <div class="dia-painel-data">
+          <strong>${formatDataLonga(iso)}</strong>
+          <span>${iso === hoje() ? "Hoje" : ""}</span>
+        </div>
+        <div class="dia-painel-badges">${badgesHTML}</div>
+      </div>
+ 
+      <div class="anamnese-dia-section">
+        <div class="anamnese-dia-label">
+          <div class="dot-indicador"></div>
+          <i class="bi bi-clipboard-pulse"></i> Relato do Dia
+        </div>
+        <div id="anam-corpo-${iso}">
+          <div class="anam-loading">Carregando relatos…</div>
+        </div>
+      </div>
+ 
+      ${blocosHTML}
+    </div>`;
 
-          <!-- Seção anamnese — começa com loading -->
-          <div class="anamnese-dia-section">
-            <div class="anamnese-dia-label">
-              <div class="dot-indicador"></div>
-              <i class="bi bi-clipboard-pulse"></i> Relato do Dia
-            </div>
-            <div id="anam-corpo-${iso}">
-              <div class="anam-loading">Carregando relatos do Firestore…</div>
-            </div>
-          </div>
-
-          <!-- Blocos de treino -->
-          ${blocosHTML}
-        </div>`;
-
-      // Carrega relatos do Firestore e preenche a seção
       await preencherAnamneseDia(iso);
     }
 
@@ -756,19 +1348,19 @@
       const corpo = document.getElementById(`anam-corpo-${iso}`);
       if (!corpo) return;
 
-      // Prioriza cache; se não tiver, busca no Firestore
-      let registros = anamCache[iso] || null;
-      if (!registros) {
+      // ── ATUALIZADO: usa relatosCache em vez de anamCache ─────
+      // guarda mesmo array vazio para não re-consultar o Firestore
+      let registros = relatosCache[iso] ?? null;
+      if (registros === null) {
         registros = await getRelatosDia(alunoId, iso);
-        if (registros.length > 0) anamCache[iso] = registros;
+        relatosCache[iso] = registros;
       }
 
       const historicoHTML = montarHistorico(registros);
-      const chipsHTML     = ANAMNESE_CHIPS.map(c =>
+      const chipsHTML = ANAMNESE_CHIPS.map(c =>
         `<div class="anamnese-dia-chip" data-chip="${c}">${c}</div>`
       ).join("");
 
-      // Viewer: campo somente leitura
       const campoEscrita = isEditor ? `
         <textarea
           class="anamnese-dia-textarea"
@@ -781,7 +1373,7 @@
             <i class="bi bi-floppy"></i> Registrar Relato
           </button>
           <div class="anamnese-salvo-badge" id="anam-badge-${iso}">
-            <i class="bi bi-check-circle-fill"></i> Salvo no Firestore!
+            <i class="bi bi-check-circle-fill"></i> Salvo!
           </div>
         </div>` : `
         <div class="anamnese-viewer-aviso">
@@ -796,7 +1388,6 @@
           <div id="anam-historico-${iso}">${historicoHTML}</div>
         </div>`;
 
-      // Ativa eventos apenas para editor
       if (isEditor) ativarEventosAnamnese(iso);
     }
 
@@ -814,12 +1405,11 @@
     }
 
     function ativarEventosAnamnese(iso) {
-      const ta    = document.getElementById(`anam-textarea-${iso}`);
-      const btn   = document.getElementById(`anam-btn-${iso}`);
+      const ta = document.getElementById(`anam-textarea-${iso}`);
+      const btn = document.getElementById(`anam-btn-${iso}`);
       const badge = document.getElementById(`anam-badge-${iso}`);
       if (!ta || !btn) return;
 
-      // Chips de atalho
       document.querySelectorAll(`#anam-chips-${iso} .anamnese-dia-chip`).forEach(chip => {
         chip.addEventListener("click", () => {
           const texto = chip.dataset.chip;
@@ -831,7 +1421,6 @@
         });
       });
 
-      // ── Salvar no Firestore ──────────────────────────────
       btn.addEventListener("click", async () => {
         const texto = ta.value.trim();
         if (!texto) { Toast.error("Escreva o relato antes de registrar."); return; }
@@ -840,27 +1429,24 @@
         btn.innerHTML = `<span class="anam-loading" style="display:inline-flex;gap:6px;padding:0;">Salvando…</span>`;
 
         try {
-          // addRelato grava no Firestore e retorna o objeto com id + ts
           const novoRelato = await addRelato(alunoId, iso, texto, session);
 
-          // Atualiza cache local
-          if (!anamCache[iso]) anamCache[iso] = [];
-          anamCache[iso].push(novoRelato);
+          // ── ATUALIZADO: atualiza os dois caches ──────────────
+          diasComRelatos.add(iso);
+          if (!relatosCache[iso]) relatosCache[iso] = [];
+          relatosCache[iso].push(novoRelato);
 
-          // Atualiza UI
           ta.value = "";
           badge.classList.add("show");
           setTimeout(() => badge.classList.remove("show"), 3000);
 
           const hist = document.getElementById(`anam-historico-${iso}`);
-          if (hist) hist.innerHTML = montarHistorico(anamCache[iso]);
+          if (hist) hist.innerHTML = montarHistorico(relatosCache[iso]);
 
-          // Atualiza ponto verde no calendário
           renderCalendario();
-          Toast.success("Relato salvo no Firestore!");
+          Toast.success("Relato salvo!");
         } catch (err) {
           console.error("[anamnese] erro ao salvar:", err);
-          // Verifica se é erro de permissão (viewer tentando escrever)
           if (err.code === "permission-denied") {
             Toast.error("Sem permissão para registrar relatos.");
           } else {
@@ -874,7 +1460,7 @@
     }
 
     // ════════════════════════════════════════════════════════════
-    // BLOCOS DE TREINO (sem alterações de lógica)
+    // BLOCOS DE TREINO
     // ════════════════════════════════════════════════════════════
     async function renderTreinoBloco(treino, iso) {
       const { id: tid, nome, categoria, exercicios = [] } = treino;
@@ -894,15 +1480,15 @@
       const pct = totalSeries > 0 ? Math.round((doneCount / totalSeries) * 100) : 0;
 
       const exerciciosHTML = exercicios.map((ex, ei) => {
-        const feitas     = estadoSeries[ei] || [];
+        const feitas = estadoSeries[ei] || [];
         const completoEx = ex.series > 0 && feitas.length === ex.series && feitas.every(Boolean);
-        const cargaStr   = ex.carga > 0 ? `${ex.carga}kg` : "Peso Corpo";
-        const dotsHTML   = Array.from({ length: ex.series }, (_, si) => {
+        const cargaStr = ex.carga > 0 ? `${ex.carga}kg` : "Peso Corpo";
+        const dotsHTML = Array.from({ length: ex.series }, (_, si) => {
           const feita = feitas[si] || false;
           return `<div class="serie-dot ${feita ? 'done' : ''}"
                        onclick="onToggleSerie('${tid}',${ei},${si},${ex.series},'${iso}')"
-                       title="Série ${si+1}">
-                    <span class="dot-label">${feita ? '✓' : 'S'+(si+1)}</span>
+                       title="Série ${si + 1}">
+                    <span class="dot-label">${feita ? '✓' : 'S' + (si + 1)}</span>
                   </div>`;
         }).join("");
 
@@ -910,7 +1496,7 @@
           <div class="exercise-card ${completoEx ? 'completed' : ''}" id="exc-${tid}-${ei}">
             <div class="exercise-header" onclick="toggleExCard('${tid}',${ei})">
               <div class="exercise-name-block">
-                <div class="exercise-number">${completoEx ? '✓' : ei+1}</div>
+                <div class="exercise-number">${completoEx ? '✓' : ei + 1}</div>
                 <div>
                   <div class="exercise-name">${ex.nome}</div>
                   <div class="exercise-summary">${ex.series}x${ex.reps} · ${cargaStr}</div>
@@ -954,7 +1540,7 @@
             <div>
               <div class="treino-bloco-titulo">${nome}</div>
               <div class="cat-badge ${categoria}">
-                <i class="bi ${CAT_ICON[categoria]||'bi-star'}"></i>${categoria}
+                <i class="bi ${CAT_ICON[categoria] || 'bi-star'}"></i>${categoria}
               </div>
             </div>
             <div class="progress-mini" style="min-width:110px;">
@@ -986,22 +1572,22 @@
       ex.carga = novaCarga;
       ex.ultimaAlteracao = { usuario: session.name, data: new Date().toISOString() };
       await DB.saveTreino(treino);
-      const valEl  = document.getElementById(`cval-${tid}-${exIdx}`);
+      const valEl = document.getElementById(`cval-${tid}-${exIdx}`);
       const histEl = document.getElementById(`chist-${tid}-${exIdx}`);
-      if (valEl)  valEl.textContent = novaCarga;
-      if (histEl) histEl.innerHTML  = renderHistorico(ex);
+      if (valEl) valEl.textContent = novaCarga;
+      if (histEl) histEl.innerHTML = renderHistorico(ex);
       Toast.success(`Carga: ${novaCarga}kg`);
     };
 
     window.onToggleSerie = async (tid, exIdx, serieIdx, totalSeries, iso) => {
       const execKey = `${iso}_${tid}_${exIdx}`;
-      const atual   = await DB.isSerieFeita(alunoId, execKey, serieIdx);
+      const atual = await DB.isSerieFeita(alunoId, execKey, serieIdx);
       await DB.saveExecucao(alunoId, execKey, serieIdx, !atual);
       const done = !atual;
       const dotsEl = document.getElementById(`sdots-${tid}-${exIdx}`);
       if (dotsEl?.children[serieIdx]) {
         dotsEl.children[serieIdx].classList.toggle("done", done);
-        dotsEl.children[serieIdx].querySelector(".dot-label").textContent = done ? "✓" : `S${serieIdx+1}`;
+        dotsEl.children[serieIdx].querySelector(".dot-label").textContent = done ? "✓" : `S${serieIdx + 1}`;
       }
       const card = document.getElementById(`exc-${tid}-${exIdx}`);
       let completoEx = true;
@@ -1024,6 +1610,7 @@
       let done = 0;
       for (let ei = 0; ei < treino.exercicios.length; ei++)
         for (let si = 0; si < treino.exercicios[ei].series; si++)
+          // isSerieFeita agora usa cache — 0 queries adicionais
           if (await DB.isSerieFeita(alunoId, `${iso}_${tid}_${ei}`, si)) done++;
       const pct = total > 0 ? Math.round((done / total) * 100) : 0;
       const f = document.getElementById(`prog-${tid}`);
@@ -1036,19 +1623,19 @@
     // EDITAR ALUNO
     // ════════════════════════════════════════════════════════════
     let _editFotoBase64 = null;
-    const modalEditar   = document.getElementById("modal-editar-overlay");
+    const modalEditar = document.getElementById("modal-editar-overlay");
 
     document.getElementById("btn-editar").addEventListener("click", () => {
-      document.getElementById("edit-nome").value    = aluno.nome;
-      document.getElementById("edit-idade").value   = aluno.idade  || "";
-      document.getElementById("edit-peso").value    = aluno.peso   || "";
+      document.getElementById("edit-nome").value = aluno.nome;
+      document.getElementById("edit-idade").value = aluno.idade || "";
+      document.getElementById("edit-peso").value = aluno.peso || "";
       document.getElementById("edit-horario").value = aluno.horario || "06:00";
       _editFotoBase64 = null;
       const prevEl = document.getElementById("edit-foto-preview");
       prevEl.innerHTML = aluno.foto ? `
         <div class="foto-edit-preview">
           <img class="foto-edit-thumb" src="${aluno.foto}" alt="${aluno.nome}"
-               onclick="abrirLightbox('${aluno.foto}','${aluno.nome.replace(/'/g,"\\'")}')">
+               onclick="abrirLightbox('${aluno.foto}','${aluno.nome.replace(/'/g, "\\'")}')">
           <div class="foto-edit-info"><strong>Foto atual</strong><span>Clique acima para trocar</span></div>
         </div>` : "";
       modalEditar.classList.remove("d-none");
@@ -1073,9 +1660,9 @@
     });
 
     document.getElementById("modal-editar-close").onclick =
-    document.getElementById("modal-editar-cancel").onclick = () => {
-      modalEditar.classList.add("d-none"); _editFotoBase64 = null;
-    };
+      document.getElementById("modal-editar-cancel").onclick = () => {
+        modalEditar.classList.add("d-none"); _editFotoBase64 = null;
+      };
 
     document.getElementById("modal-editar-save").addEventListener("click", async () => {
       const nome = document.getElementById("edit-nome").value.trim();
@@ -1086,13 +1673,13 @@
         const fotoFinal = _editFotoBase64 !== null ? _editFotoBase64 : (aluno.foto || "");
         aluno = await DB.saveAluno({
           ...aluno, nome, foto: fotoFinal,
-          idade:   parseInt(document.getElementById("edit-idade").value)  || 0,
-          peso:    parseFloat(document.getElementById("edit-peso").value) || 0,
+          idade: parseInt(document.getElementById("edit-idade").value) || 0,
+          peso: parseFloat(document.getElementById("edit-peso").value) || 0,
           horario: document.getElementById("edit-horario").value,
         }, null);
         modalEditar.classList.add("d-none"); _editFotoBase64 = null;
         renderPerfil(); Toast.success("Aluno atualizado!");
-      } catch(e) {
+      } catch (e) {
         console.error(e); Toast.error("Erro ao salvar.");
       } finally {
         btn.disabled = false; btn.textContent = "Salvar";
@@ -1116,4 +1703,5 @@
     await init();
   </script>
 </body>
+
 </html>

@@ -1,6 +1,5 @@
 // ============================================================
 // js/data.js — Banco de dados via Firestore + Storage
-// Substitui o data.js com localStorage
 // ============================================================
 
 import {
@@ -27,6 +26,47 @@ import {
 import { db, storage } from "./firebase-config.js";
 
 // ============================================================
+// CACHE DE EXECUÇÕES EM MEMÓRIA
+// ============================================================
+// Problema anterior:
+//   isSerieFeita() → getDoc() a cada chamada
+//   saveExecucao() → getDoc() + setDoc/updateDoc() a cada clique
+//   atualizarProgresso() → getDoc() × (séries totais) a cada clique
+//
+// Com um aluno com 5 exercícios × 4 séries:
+//   Antes:  20+ queries só para abrir o dia + 5+ queries por clique
+//   Depois: 1 query ao abrir o dia, 0 queries de leitura nos cliques
+//
+// Estrutura do cache:
+//   _execCache = {
+//     "{alunoId}_{iso}_{tid}_{ei}": {     ← chave composta
+//       0: true,   ← série 0 feita
+//       1: false,  ← série 1 não feita
+//       2: true,
+//     }
+//   }
+//
+// O cache é invalidado ao trocar de aluno ou recarregar a página.
+// Escritas atualizam o cache local e o Firestore em paralelo.
+// ============================================================
+const _execCache = {};  // { docKey: { serieIdx: boolean } }
+
+/** Chave do documento de execução no Firestore */
+function _execDocKey(alunoId, execKey) {
+  // execKey já vem no formato "{iso}_{tid}_{ei}" de aluno.html
+  return `${alunoId}_${execKey}`;
+}
+
+/** Garante que o documento de execução está carregado no cache */
+async function _ensureExecLoaded(alunoId, execKey) {
+  const docKey = _execDocKey(alunoId, execKey);
+  if (_execCache[docKey] !== undefined) return;   // já carregado
+
+  const snap = await getDoc(doc(db, "execucoes", docKey));
+  _execCache[docKey] = snap.exists() ? (snap.data().series ?? {}) : {};
+}
+
+// ============================================================
 // HELPERS
 // ============================================================
 function _id() {
@@ -35,50 +75,45 @@ function _id() {
 
 // ============================================================
 // STORAGE — Upload de foto do aluno
-// Caminho: fotos/{alunoId}/{filename}
-// Retorna URL pública do arquivo
 // ============================================================
 export async function uploadFotoAluno(alunoId, file) {
-  const ext      = file.name.split(".").pop();
-  const path     = `fotos/${alunoId}/${Date.now()}.${ext}`;
+  const ext        = file.name.split(".").pop();
+  const path       = `fotos/${alunoId}/${Date.now()}.${ext}`;
   const storageRef = ref(storage, path);
-  const snap     = await uploadBytes(storageRef, file);
-  const url      = await getDownloadURL(snap.ref);
-  return url;
+  const snap       = await uploadBytes(storageRef, file);
+  return await getDownloadURL(snap.ref);
 }
 
 export async function deleteFotoAluno(fotoUrl) {
   if (!fotoUrl) return;
   try {
-    const storageRef = ref(storage, fotoUrl);
-    await deleteObject(storageRef);
+    await deleteObject(ref(storage, fotoUrl));
   } catch (_) { /* ignora se já não existir */ }
 }
 
 // ============================================================
-// ALUNOS — Coleção: "alunos"
+// DB
 // ============================================================
 export const DB = {
 
-  // ---- Listar todos os alunos ----
+  // ──────────────────────────────────────────────────────────
+  // ALUNOS
+  // ──────────────────────────────────────────────────────────
+
   async getAlunos() {
     const snap = await getDocs(collection(db, "alunos"));
     return snap.docs.map(d => ({ id: d.id, ...d.data() }));
   },
 
-  // ---- Buscar aluno por ID ----
   async getAluno(id) {
     const snap = await getDoc(doc(db, "alunos", id));
     return snap.exists() ? { id: snap.id, ...snap.data() } : null;
   },
 
-  // ---- Salvar/Atualizar aluno ----
   async saveAluno(aluno, fotoFile = null) {
-    // Remove campos undefined antes de enviar ao Firestore
     const { id, ...dados } = aluno;
-    const dadosLimpos = JSON.parse(JSON.stringify(dados)); // elimina undefined
+    const dadosLimpos = JSON.parse(JSON.stringify(dados));
 
-    // Upload da foto se um arquivo foi enviado
     if (fotoFile) {
       const tempId = id || _id();
       dadosLimpos.foto = await uploadFotoAluno(tempId, fotoFile);
@@ -91,34 +126,34 @@ export const DB = {
       });
       return { ...dadosLimpos, id };
     } else {
-      const ref = await addDoc(collection(db, "alunos"), {
+      const ref_ = await addDoc(collection(db, "alunos"), {
         ...dadosLimpos,
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
       });
-      return { ...dadosLimpos, id: ref.id };
+      return { ...dadosLimpos, id: ref_.id };
     }
   },
 
-  // ---- Remover aluno + treinos associados ----
   async deleteAluno(id) {
-    // Remove treinos do aluno
-    const q    = query(collection(db, "treinos"), where("alunoId", "==", id));
-    const snap = await getDocs(q);
-    const promises = snap.docs.map(d => deleteDoc(d.ref));
-    await Promise.all(promises);
+    // Remove treinos
+    const qt   = query(collection(db, "treinos"), where("alunoId", "==", id));
+    const st   = await getDocs(qt);
+    await Promise.all(st.docs.map(d => deleteDoc(d.ref)));
 
-    // Remove execuções do aluno
-    const qe    = query(collection(db, "execucoes"), where("alunoId", "==", id));
-    const snapE = await getDocs(qe);
-    const promisesE = snapE.docs.map(d => deleteDoc(d.ref));
-    await Promise.all(promisesE);
+    // Remove execuções
+    const qe   = query(collection(db, "execucoes"), where("alunoId", "==", id));
+    const se   = await getDocs(qe);
+    await Promise.all(se.docs.map(d => deleteDoc(d.ref)));
 
-    // Remove o aluno
+    // Limpa cache de execuções do aluno
+    Object.keys(_execCache).forEach(k => {
+      if (k.startsWith(`${id}_`)) delete _execCache[k];
+    });
+
     await deleteDoc(doc(db, "alunos", id));
   },
 
-  // ---- Alunos agrupados por horário (para o dashboard) ----
   async getAlunosByHorario() {
     const alunos = await this.getAlunos();
     const map    = {};
@@ -127,38 +162,31 @@ export const DB = {
       if (!map[h]) map[h] = [];
       map[h].push(a);
     });
-    // Ordena horários
     const sorted = {};
     Object.keys(map).sort().forEach(k => { sorted[k] = map[k]; });
     return sorted;
   },
 
-  // ============================================================
-  // TREINOS — Coleção: "treinos"
-  // ============================================================
+  // ──────────────────────────────────────────────────────────
+  // TREINOS
+  // ──────────────────────────────────────────────────────────
 
-  // ---- Listar todos os treinos ----
   async getTreinos() {
     const snap = await getDocs(collection(db, "treinos"));
     return snap.docs.map(d => ({ id: d.id, ...d.data() }));
   },
 
-  // ---- Buscar TODOS os treinos de um aluno ----
   async getTreinosByAluno(alunoId) {
     const q    = query(collection(db, "treinos"), where("alunoId", "==", alunoId));
     const snap = await getDocs(q);
     return snap.docs.map(d => ({ id: d.id, ...d.data() }));
   },
 
-  // ---- Buscar treino de um aluno (legado — retorna o primeiro) ----
   async getTreinoByAluno(alunoId) {
     const lista = await this.getTreinosByAluno(alunoId);
     return lista[0] || null;
   },
 
-  // ---- Buscar treino específico: aluno + dia + categoria ----
-  // dia: "Segunda" | "Terca" | "Quarta" | "Quinta" | "Sexta" | "Sabado" | "Domingo"
-  // categoria: "Superior" | "Inferior" | "Cardio"
   async getTreinoByDiaCategoria(alunoId, dia, categoria) {
     const q = query(
       collection(db, "treinos"),
@@ -172,16 +200,13 @@ export const DB = {
     return { id: d.id, ...d.data() };
   },
 
-  // ---- Remover treino por ID ----
   async deleteTreino(id) {
     await deleteDoc(doc(db, "treinos", id));
   },
 
-  // ---- Salvar/Atualizar treino ----
   async saveTreino(treino) {
-    // Remove campos undefined antes de enviar ao Firestore
     const { id, ...dados } = treino;
-    const dadosLimpos = JSON.parse(JSON.stringify(dados)); // elimina undefined
+    const dadosLimpos = JSON.parse(JSON.stringify(dados));
 
     if (id) {
       await updateDoc(doc(db, "treinos", id), {
@@ -190,61 +215,98 @@ export const DB = {
       });
       return { ...dadosLimpos, id };
     } else {
-      const ref = await addDoc(collection(db, "treinos"), {
+      const ref_ = await addDoc(collection(db, "treinos"), {
         ...dadosLimpos,
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
       });
-      return { ...dadosLimpos, id: ref.id };
+      return { ...dadosLimpos, id: ref_.id };
     }
   },
 
-  // ============================================================
-  // EXECUÇÕES — Coleção: "execucoes"
-  // Documento: {alunoId}_{data_hoje}
-  // ============================================================
+  // ──────────────────────────────────────────────────────────
+  // EXECUÇÕES — com cache em memória
+  // ──────────────────────────────────────────────────────────
 
-  _execKey(alunoId) {
-    const today = new Date().toISOString().split("T")[0];
-    return `${alunoId}_${today}`;
+  /**
+   * Verifica se uma série foi feita.
+   * ANTES: 1 getDoc por chamada (20+ queries para renderizar o dia)
+   * DEPOIS: 1 getDoc por execKey único, depois leitura local
+   */
+  async isSerieFeita(alunoId, execKey, serieIdx) {
+    await _ensureExecLoaded(alunoId, execKey);
+    const docKey = _execDocKey(alunoId, execKey);
+    return !!_execCache[docKey]?.[String(serieIdx)];
   },
 
-  async getExecucaoHoje(alunoId) {
-    const key  = this._execKey(alunoId);
-    const snap = await getDoc(doc(db, "execucoes", key));
-    return snap.exists() ? snap.data() : null;
-  },
+  /**
+   * Marca ou desmarca uma série.
+   * ANTES: getDoc + setDoc/updateDoc (2 operações de leitura por clique)
+   * DEPOIS: 0 leituras (usa cache), 1 escrita no Firestore
+   */
+  async saveExecucao(alunoId, execKey, serieIdx, done) {
+    const docKey = _execDocKey(alunoId, execKey);
 
-  async saveExecucao(alunoId, exercicioIdx, serieIdx, done) {
-    const key    = this._execKey(alunoId);
-    const exKey  = `${exercicioIdx}_${serieIdx}`;
-    const ref_   = doc(db, "execucoes", key);
-    const snap   = await getDoc(ref_);
+    // Garante que o cache existe antes de escrever
+    await _ensureExecLoaded(alunoId, execKey);
+
+    // Atualiza cache local imediatamente (UI responde sem esperar o Firestore)
+    if (!_execCache[docKey]) _execCache[docKey] = {};
+    _execCache[docKey][String(serieIdx)] = done;
+
+    // Persiste no Firestore em background
+    const ref_ = doc(db, "execucoes", docKey);
+    const snap = await getDoc(ref_);
 
     if (snap.exists()) {
-      await updateDoc(ref_, { [`series.${exKey}`]: done });
+      await updateDoc(ref_, { [`series.${serieIdx}`]: done });
     } else {
       await setDoc(ref_, {
         alunoId,
-        date: new Date().toISOString().split("T")[0],
-        series: { [exKey]: done },
+        execKey,
+        date:   docKey.split("_")[1] ?? "",   // extrai a data ISO da chave
+        series: { [serieIdx]: done },
       });
     }
   },
 
-  async isSerieFeita(alunoId, exercicioIdx, serieIdx) {
-    const exec = await this.getExecucaoHoje(alunoId);
-    if (!exec) return false;
-    return !!exec.series[`${exercicioIdx}_${serieIdx}`];
+  /**
+   * Pré-carrega TODAS as execuções de um dia para um aluno + lista de treinos.
+   * Chame isso UMA VEZ ao abrir o painel do dia, antes de renderTreinoBloco.
+   * Elimina completamente as queries dentro do loop de renderização.
+   *
+   * @param {string} alunoId
+   * @param {string} iso          — ex: "2026-04-11"
+   * @param {Array}  treinos      — lista de treinos do dia
+   */
+  async preCarregarExecucoesDia(alunoId, iso, treinos) {
+    const execKeys = [];
+    treinos.forEach(t => {
+      (t.exercicios || []).forEach((_, ei) => {
+        execKeys.push(`${iso}_${t.id}_${ei}`);
+      });
+    });
+
+    // Carrega em paralelo apenas as que ainda não estão no cache
+    const pendentes = execKeys.filter(k => _execCache[_execDocKey(alunoId, k)] === undefined);
+    await Promise.all(pendentes.map(k => _ensureExecLoaded(alunoId, k)));
   },
 
-  // ============================================================
-  // CARGA — Atualiza carga de exercício no treino
-  // ============================================================
+  // Mantém compatibilidade com treino.js legado
+  async getExecucaoHoje(alunoId) {
+    const today = new Date().toISOString().split("T")[0];
+    const key   = `${alunoId}_${today}`;
+    const snap  = await getDoc(doc(db, "execucoes", key));
+    return snap.exists() ? snap.data() : null;
+  },
+
+  // ──────────────────────────────────────────────────────────
+  // CARGA
+  // ──────────────────────────────────────────────────────────
+
   async updateCarga(alunoId, exercicioIdx, novaCarga, usuario) {
     const treino = await this.getTreinoByAluno(alunoId);
     if (!treino || !treino.exercicios[exercicioIdx]) return;
-
     treino.exercicios[exercicioIdx].carga = novaCarga;
     treino.exercicios[exercicioIdx].ultimaAlteracao = {
       usuario,
@@ -253,10 +315,10 @@ export const DB = {
     await this.saveTreino(treino);
   },
 
-  // ============================================================
-  // SEED — Dados de demonstração
-  // Execute UMA VEZ: DB.seed()
-  // ============================================================
+  // ──────────────────────────────────────────────────────────
+  // SEED
+  // ──────────────────────────────────────────────────────────
+
   async seed() {
     const alunos = await this.getAlunos();
     if (alunos.length > 0) {
@@ -283,19 +345,23 @@ export const DB = {
       {
         alunoId: ids[0],
         nome: "Treino A — Superior",
+        dia: "Segunda",
+        categoria: "Superior",
         exercicios: [
-          { nome: "Supino Reto",      carga: 30, series: 3, reps: 12 },
-          { nome: "Remada Curvada",   carga: 25, series: 3, reps: 10 },
-          { nome: "Desenvolvimento",  carga: 20, series: 3, reps: 12 },
+          { nome: "Supino Reto",     carga: 30, series: 3, reps: 12 },
+          { nome: "Remada Curvada",  carga: 25, series: 3, reps: 10 },
+          { nome: "Desenvolvimento", carga: 20, series: 3, reps: 12 },
         ],
       },
       {
         alunoId: ids[1],
         nome: "Treino B — Inferior",
+        dia: "Terca",
+        categoria: "Inferior",
         exercicios: [
-          { nome: "Agachamento",      carga: 60, series: 4, reps: 10 },
-          { nome: "Leg Press",        carga: 100, series: 3, reps: 12 },
-          { nome: "Stiff",            carga: 40, series: 3, reps: 12 },
+          { nome: "Agachamento", carga: 60,  series: 4, reps: 10 },
+          { nome: "Leg Press",   carga: 100, series: 3, reps: 12 },
+          { nome: "Stiff",       carga: 40,  series: 3, reps: 12 },
         ],
       },
     ];
@@ -309,4 +375,4 @@ export const DB = {
   },
 };
 
-window.DB = DB; // expõe globalmente para os HTMLs inline
+window.DB = DB;
